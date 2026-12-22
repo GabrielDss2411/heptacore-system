@@ -16,7 +16,8 @@ const GUARDA_DO_LINK = 'heptacore-sistema-link-de-senha';
 async function lerPerfil(usuario: User): Promise<Sessao | null> {
   const { data, error } = await supabase()
     .from('perfis')
-    .select('email, nome, papel, clientes(slug)')
+    // perfis e clientes têm duas ligações (a empresa do cliente e o CS do cliente): o nome da ligação diz qual é
+    .select('email, nome, papel, clientes!perfis_cliente_id_fkey(slug)')
     .eq('id', usuario.id)
     .maybeSingle<{ email: string; nome: string; papel: Papel; clientes: { slug: string } | null }>();
   if (error) throw error;
