@@ -1,0 +1,30 @@
+# O que fica fora do Git e do GitHub (a regra fica no regras-da-ia.md, em "As versões no Git").
+
+# Arquivos de sistema
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Chaves e segredos
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.segredo
+*.pem
+*.key
+
+# As configurações locais do agente de IA, que podem ter permissões e caminhos deste computador
+.claude/settings.local.json
+
+# O manual do design system gerado pelo Vite, antes de ir para 3-design/componentes/design-system.html
+componentes/.manual-gerado/
+
+# As dependências da biblioteca de componentes: o Vite e o TypeScript instalam programas diferentes em cada sistema
+# (Windows, Mac e Linux), então cada computador roda o npm install (veja componentes/LEIA-ME.md)
+componentes/node_modules/
+
+# As dependências e o build do sistema em React (app/): o mesmo motivo da biblioteca (veja app/LEIA-ME.md)
+app/node_modules/
+app/dist/

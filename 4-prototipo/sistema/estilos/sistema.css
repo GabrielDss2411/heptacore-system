@@ -1,0 +1,800 @@
+/* ===== O sistema da HeptaCore: a base e os componentes =====
+   Os tokens vêm do design system da marca (marca/design-system/tokens.css), e este arquivo só tem o que é do sistema.
+   Os componentes que já existem no app (../app/4-prototipo/app/estilos/app.css) entram aqui com os mesmos nomes e
+   as mesmas classes, para virarem um componente só na biblioteca em React. Cada componente fica entre marcadores. */
+
+/* ===== os tokens do sistema que o design system da HeptaCore ainda não tem =====
+ * Os mesmos do app. Quando um entrar no tokens.css, apague a linha. */
+:root {
+  --cor-card: var(--neutro-50);
+  --cor-borda: var(--cor-claro-3);
+  --cor-foco: var(--cor-escuro-0);
+  --cor-erro: #C62828;          /* só para erro: texto, ícone e borda do campo (5,62:1 no branco). A confirmar no design system */
+  --raio-p: var(--raio);
+  --raio-casca: 8px;            /* o painel da página nas telas de dentro (o dobro do --raio). A confirmar no design system */
+}
+/* ===== fim dos tokens do sistema ===== */
+
+@font-face { font-family: 'Space Grotesk'; src: url('../../../marca/fontes/space-grotesk-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Space Mono'; src: url('../../../marca/fontes/space-mono-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url('../../../marca/fontes/space-grotesk-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+
+/* ===== base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; }
+body { margin: 0; min-height: 100vh; background: var(--cor-claro-0); font-family: var(--fonte); color: var(--cor-escuro-0); -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+/* ===== fim da base ===== */
+
+/* ===== componente: entrada =====
+   A tela dividida das telas de entrada (login e senha nova), pelo padrão dos SaaS B2B no Mobbin (1-descoberta/pesquisa/login.md):
+   o formulário à esquerda, numa coluna de 360px, e o painel azul da marca à direita. No tablet e no celular, o painel sai. */
+.entrada { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100vh; }
+.entrada__lado { display: flex; flex-direction: column; min-height: 100vh; padding: 2rem 3rem; }
+.entrada__logo { display: inline-flex; align-self: flex-start; }
+.entrada__logo img { display: block; width: 8.875rem; height: auto; }
+.entrada__miolo { flex: 1; display: flex; flex-direction: column; justify-content: center; width: 100%; max-width: 22.5rem; margin: 0 auto; padding: 3rem 0; }
+.entrada__rodape { margin: 0; font-size: var(--t-nota); line-height: 1.5; color: var(--cor-texto-paragrafo); text-align: center; }
+
+/* o painel: o azul da marca, com o fundo de ondas de caracteres do painel do site (mosaico.js, data-forma="ondas") */
+.entrada__painel { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 3rem; background: var(--cor-destaque); color: var(--cor-texto-sobre-destaque); }
+.entrada__fundo { position: absolute; inset: 0; pointer-events: none; }
+.entrada__fundo canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.entrada__marca { position: relative; display: grid; gap: 0.75rem; }
+.entrada__marca img { display: block; width: 8.875rem; height: auto; }
+.entrada__rotulo { font: 400 var(--t-etq)/1 var(--fonte-mono); letter-spacing: var(--tracking-caixa-alta); text-transform: uppercase; color: var(--cor-texto-2-sobre-destaque); }
+
+@media (max-width: 1024px) {
+  .entrada { grid-template-columns: 1fr; }
+  .entrada__painel { display: none; }
+  .entrada__lado { padding: 1.5rem 2rem; }
+}
+@media (max-width: 767px) {
+  .entrada__lado { padding: 1.25rem; }
+  .entrada__miolo { justify-content: flex-start; padding: 3rem 0 2rem; }
+}
+/* ===== fim do componente: entrada ===== */
+
+/* ===== componente: tela =====
+   O miolo de uma tela de formulário: o título, o texto, o conteúdo e a ação. O mesmo do app, na escala da web. */
+.tela__icone { display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: 1.5rem; border: 1px solid var(--cor-borda); border-radius: var(--raio); background: var(--cor-superficie); color: var(--cor-destaque); }
+.tela__icone svg { width: 1.5rem; height: 1.5rem; }
+.tela__titulo { margin: 0; font: var(--peso-titulo) var(--t-h3-grande)/var(--entrelinha-titulo) var(--fonte-titulo); letter-spacing: var(--tracking-titulo); text-wrap: balance; }
+.tela__texto { margin: 0.75rem 0 0; font-size: 1rem; line-height: 1.5; color: var(--cor-texto-paragrafo); text-wrap: pretty; overflow-wrap: anywhere; }
+.tela__texto strong { font-weight: var(--peso-medio); color: var(--cor-escuro-0); }
+.tela__conteudo { margin-top: 2rem; display: grid; gap: 1.25rem; }
+.tela__acao { margin-top: 2rem; display: grid; gap: 0.75rem; }
+.tela__conteudo .tela__acao { margin-top: 0.75rem; } /* dentro do formulário, o gap dos campos já separa: 20 + 12 = 32px */
+.tela__nota { margin: 0; font-size: var(--t-nota); line-height: 1.5; color: var(--cor-texto-paragrafo); }
+.tela__voltar { justify-self: center; }
+/* ===== fim do componente: tela ===== */
+
+/* ===== componente: campo ===== */
+.campo { display: block; }
+.campo__entrada { width: 100%; height: 3rem; padding: 0 1rem; border: 1px solid var(--cor-borda); border-radius: var(--raio-botao); background: var(--cor-superficie); font: var(--peso-regular) 1rem/1 var(--fonte); color: var(--cor-escuro-0); transition: border-color var(--duracao-interface) var(--ease-entrada), box-shadow var(--duracao-interface) var(--ease-entrada); }
+.campo__entrada::placeholder { color: var(--neutro-500); }
+.campo__entrada:hover { border-color: var(--neutro-400); }
+.campo__entrada:focus { outline: none; border-color: var(--cor-escuro-0); box-shadow: inset 0 0 0 1px var(--cor-escuro-0); }
+/* ===== fim do componente: campo ===== */
+
+/* ===== componente: campo-rotulado =====
+   O campo com o rótulo visível em cima. O erro substitui o texto de apoio no mesmo lugar, com três sinais (texto, ícone e borda),
+   e o que foi digitado continua no campo. Na web, o rótulo da senha divide a linha com o "Esqueci a senha". */
+.campo-rotulado { display: grid; gap: 0.5rem; }
+.campo-rotulado__linha { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.campo-rotulado__rotulo { font-size: var(--t-nota); font-weight: var(--peso-medio); color: var(--cor-escuro-0); }
+.campo-rotulado__ajuda { font-size: 0.8125rem; line-height: 1.4; color: var(--cor-texto-paragrafo); }
+.campo-rotulado__ajuda:empty { display: none; }
+.campo-rotulado--erro .campo__entrada, .campo-rotulado--erro .campo__entrada:focus { border-color: var(--cor-erro); box-shadow: inset 0 0 0 1px var(--cor-erro); }
+.campo-rotulado--erro .campo-rotulado__ajuda { display: flex; align-items: flex-start; gap: 0.375rem; color: var(--cor-erro); }
+.campo-rotulado__ajuda svg { flex: none; width: 1rem; height: 1rem; margin-top: 0.0625rem; }
+.campo-rotulado__caixa { position: relative; }
+.campo-rotulado__caixa .campo__entrada { padding-right: 3rem; }
+.campo-rotulado__olho { position: absolute; right: 0.125rem; top: 50%; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-top: -1.375rem; padding: 0; border: 0; background: transparent; color: var(--neutro-600); cursor: pointer; border-radius: var(--raio-botao); transition: color var(--duracao-interface) var(--ease-entrada); }
+.campo-rotulado__olho:hover { color: var(--cor-escuro-0); }
+.campo-rotulado__olho svg { width: 1.25rem; height: 1.25rem; }
+.campo-rotulado__olho:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: -2px; }
+/* o olho mostra o ícone do que o clique faz: o olho aberto para mostrar, o riscado para esconder */
+.campo-rotulado__olho .olho-esconder, .campo-rotulado__olho[aria-pressed="true"] .olho-mostrar { display: none; }
+.campo-rotulado__olho[aria-pressed="true"] .olho-esconder { display: block; }
+/* ===== fim do componente: campo-rotulado ===== */
+
+/* ===== componente: botao =====
+   As mesmas regras do botão do app e do site, com 48px de altura. */
+.botao { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; height: 3rem; padding: 0 1.25rem; border: 1px solid transparent; border-radius: var(--raio-botao); font: var(--peso-titulo) 1rem/1.1 var(--fonte); letter-spacing: -0.005em; color: var(--cor-escuro-0); text-decoration: none; cursor: pointer; transition: background-color var(--duracao-interface) var(--ease-entrada), border-color var(--duracao-interface) var(--ease-entrada), color var(--duracao-interface) var(--ease-entrada), transform var(--duracao-toque) var(--ease-entrada); }
+.botao:active { transform: scale(0.98); }
+.botao:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 3px; }
+.botao svg { flex: none; width: 1.25rem; height: 1.25rem; }
+.botao--principal { background: var(--cor-destaque); color: var(--cor-texto-sobre-destaque); }
+.botao--principal:hover { background: var(--cor-destaque-hover); }
+.botao--principal:disabled { background: var(--neutro-100); color: var(--neutro-500); cursor: not-allowed; transform: none; }
+.botao--contorno { background: transparent; border-color: var(--neutro-200); }
+.botao--contorno:hover { background: var(--cor-card); border-color: var(--neutro-400); }
+.botao--contorno:disabled { color: var(--neutro-500); cursor: not-allowed; transform: none; background: transparent; border-color: var(--neutro-200); }
+/* ===== fim do componente: botao ===== */
+
+/* ===== componente: botao carregando =====
+   A ação que espera uma resposta mostra o que está fazendo dentro do próprio botão ("Entrando…"), com o arrow-path girando,
+   e trava o botão para não enviar duas vezes. */
+.botao[aria-busy="true"] { cursor: progress; }
+.botao--principal[aria-busy="true"]:disabled { background: var(--cor-destaque); color: var(--cor-texto-sobre-destaque); cursor: progress; }
+.botao__girando { width: 1.125rem; height: 1.125rem; animation: botao-girar 0.9s linear infinite; }
+@keyframes botao-girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .botao__girando { animation-duration: 2.4s; } }
+/* ===== fim do componente: botao carregando ===== */
+
+/* ===== componente: botao-texto =====
+   A ação de menor peso, sem fundo e sem borda, com 44px de altura. */
+.botao-texto { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-height: 2.75rem; padding: 0 0.5rem; border: 0; background: transparent; font: var(--peso-medio) 1rem/1.2 var(--fonte); color: var(--cor-escuro-0); cursor: pointer; border-radius: var(--raio-botao); text-decoration: none; transition: background-color var(--duracao-interface) var(--ease-entrada); }
+.botao-texto:hover { background: var(--cor-card); }
+.botao-texto:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 2px; }
+.botao-texto:disabled { color: var(--neutro-500); cursor: not-allowed; background: transparent; }
+.botao-texto svg { width: 1.25rem; height: 1.25rem; }
+/* ===== fim do componente: botao-texto ===== */
+
+/* ===== componente: link ===== */
+.link { color: var(--cor-escuro-0); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--neutro-400); cursor: pointer; transition: text-decoration-color var(--duracao-interface) var(--ease-entrada); }
+.link:hover { text-decoration-color: var(--cor-escuro-0); }
+.link:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 2px; border-radius: var(--raio-p); }
+.link--nota { font-size: var(--t-nota); }
+/* ===== fim do componente: link ===== */
+
+/* ===== componente: aviso =====
+   A mensagem que vale para o formulário inteiro (e-mail ou senha incorretos, o bloqueio, a conexão), em cima dos campos,
+   pelo padrão do Mobbin. O erro de um campo só fica embaixo dele (campo-rotulado). */
+.aviso { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1.5rem; padding: 1rem; border: 1px solid var(--cor-borda); border-radius: var(--raio); background: var(--cor-superficie); }
+.aviso > svg { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.0625rem; }
+.aviso__texto { display: grid; gap: 0.25rem; margin: 0; font-size: var(--t-nota); line-height: 1.5; color: var(--cor-texto-paragrafo); }
+.aviso__texto strong { font-size: 1rem; font-weight: var(--peso-medio); color: var(--cor-escuro-0); }
+.aviso__texto .link { justify-self: start; margin-top: 0.25rem; }
+.aviso--erro { border-color: var(--cor-erro); }
+.aviso--erro > svg { color: var(--cor-erro); }
+/* ===== fim do componente: aviso ===== */
+
+/* ===== componente: selo-concluido ===== */
+.selo-concluido { display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: 1.5rem; border-radius: 50%; background: var(--cor-destaque); color: var(--cor-texto-sobre-destaque); }
+.selo-concluido svg { width: 1.5rem; height: 1.5rem; }
+/* ===== fim do componente: selo-concluido ===== */
+
+/* ===== componente: botao-icone =====
+   O botão só com ícone (abrir, fechar e recolher o menu, sair), com 40px e o rótulo no aria-label. */
+.botao-icone { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: var(--raio); background: transparent; color: var(--cor-escuro-0); cursor: pointer; transition: background-color var(--duracao-interface) var(--ease-entrada); }
+.botao-icone:hover { background: var(--cor-claro-2); }
+.botao-icone:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: -2px; }
+.botao-icone svg { width: 1.5rem; height: 1.5rem; }
+/* ===== fim do componente: botao-icone ===== */
+
+/* ===== componente: estrutura =====
+   A tela de dentro do sistema, pelo padrão do Stripe, do Shopify, do Monarch e do Remote no Mobbin (1-descoberta/pesquisa/inicio.md):
+   o menu lateral fica no fundo da tela, sem borda, e a página fica num painel claro com a borda de 1px e o canto de 8px,
+   afastado 8px das bordas da janela. O menu recolhe para só os ícones (.recolhida), pelo botão ao lado do logo.
+   No tablet e no celular, o menu vira uma gaveta que abre pelo botão da barra de cima, e a página ocupa a tela inteira. */
+.estrutura { --largura-menu: 15rem; display: grid; grid-template-columns: var(--largura-menu) minmax(0, 1fr); min-height: 100vh; background: var(--cor-claro-1); transition: grid-template-columns var(--duracao-interface) var(--ease-entrada); }
+.estrutura.recolhida { --largura-menu: 4.5rem; }
+.estrutura__pagina { min-width: 0; min-height: calc(100vh - 1rem); margin: 0.5rem 0.5rem 0.5rem 0; border: 1px solid var(--cor-borda); border-radius: var(--raio-casca); background: var(--cor-claro-0); }
+.estrutura__barra { display: none; }
+.estrutura__veu { display: none; }
+@media (max-width: 1024px) {
+  .estrutura, .estrutura.recolhida { grid-template-columns: minmax(0, 1fr); }
+  .estrutura__pagina { min-height: 100vh; margin: 0; border: 0; border-radius: 0; }
+  .estrutura__barra { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.5rem; height: 3.5rem; padding: 0 1rem 0 0.5rem; border-bottom: 1px solid var(--cor-borda); background: var(--cor-claro-0); }
+  .estrutura__barra img { display: block; width: 7.5rem; height: auto; }
+  .estrutura__veu { position: fixed; inset: 0; z-index: 20; background: rgb(7 12 28 / 0.4); }
+  .estrutura__veu.aberto { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .estrutura { transition: none; } }
+/* ===== fim do componente: estrutura ===== */
+
+/* ===== componente: menu-lateral =====
+   O logo com o botão de recolher ao lado (Remote), as áreas em grupos com um rótulo discreto e, embaixo, a pessoa com o "Sair".
+   A área atual fica num fundo claro com a borda de 1px, como o painel da página, e só o ícone dela fica azul.
+   Recolhido, o menu mostra o símbolo da marca e os ícones, e o nome de cada área aparece no title e continua para o leitor de tela. */
+.menu-lateral { position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh; padding: 1rem 0.75rem; overflow-y: auto; overflow-x: hidden; }
+.menu-lateral__topo { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 2.5rem; padding: 0 0 0 0.5rem; margin-bottom: 1.25rem; }
+.menu-lateral__logo { display: block; width: 7.5rem; height: auto; }
+.menu-lateral__simbolo { display: none; width: 1.5rem; height: 1.5rem; }
+.menu-lateral__recolher { flex: none; width: 2rem; height: 2rem; color: var(--neutro-500); }
+.menu-lateral__recolher svg { width: 1.25rem; height: 1.25rem; }
+.menu-lateral__recolher:hover { color: var(--cor-escuro-0); }
+.menu-lateral__grupo { display: grid; gap: 0.125rem; margin: 0 0 1.25rem; padding: 0; list-style: none; }
+.menu-lateral__rotulo { margin: 0; padding: 0 0.75rem 0.375rem; font: var(--peso-regular) 0.75rem/1.5 var(--fonte); color: var(--neutro-500); white-space: nowrap; }
+.menu-lateral__item { display: flex; align-items: center; gap: 0.75rem; width: 100%; height: 2.25rem; padding: 0 0.75rem; border: 1px solid transparent; border-radius: var(--raio); background: transparent; font: var(--peso-regular) 0.875rem/1 var(--fonte); color: var(--cor-texto-paragrafo); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--duracao-interface) var(--ease-entrada), color var(--duracao-interface) var(--ease-entrada), border-color var(--duracao-interface) var(--ease-entrada); }
+.menu-lateral__item svg { flex: none; width: 1.125rem; height: 1.125rem; color: var(--neutro-500); transition: color var(--duracao-interface) var(--ease-entrada); }
+.menu-lateral__item:hover { background: var(--cor-claro-2); color: var(--cor-escuro-0); }
+.menu-lateral__item:hover svg { color: var(--cor-escuro-0); }
+.menu-lateral__item:active { background: var(--cor-claro-3); }
+.menu-lateral__item:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: -2px; }
+.menu-lateral__item[aria-current="page"] { border-color: var(--cor-borda); background: var(--cor-claro-0); color: var(--cor-escuro-0); font-weight: var(--peso-medio); }
+.menu-lateral__item[aria-current="page"] svg { color: var(--cor-destaque); }
+.menu-lateral__texto { overflow: hidden; text-overflow: ellipsis; }
+.menu-lateral__pessoa { display: flex; align-items: center; gap: 0.75rem; margin-top: auto; padding: 0.5rem 0.25rem 0.5rem 0.5rem; border-radius: var(--raio); }
+.menu-lateral__pessoa .avatar { border: 1px solid var(--cor-borda); background: var(--cor-claro-0); }
+.menu-lateral__nome { flex: 1; min-width: 0; display: grid; gap: 0.125rem; }
+.menu-lateral__quem { overflow: hidden; font: var(--peso-medio) 0.875rem/1.3 var(--fonte); color: var(--cor-escuro-0); text-overflow: ellipsis; white-space: nowrap; }
+.menu-lateral__papel { font-size: 0.75rem; line-height: 1.3; color: var(--neutro-500); white-space: nowrap; }
+.menu-lateral__sair { flex: none; width: 2rem; height: 2rem; color: var(--neutro-500); }
+.menu-lateral__sair svg { width: 1.125rem; height: 1.125rem; }
+.menu-lateral__sair:hover { color: var(--cor-escuro-0); }
+
+/* recolhido: só os ícones, centralizados na coluna de 72px */
+.recolhida .menu-lateral { padding: 1rem 0.75rem; }
+.recolhida .menu-lateral__topo { flex-direction: column; gap: 0.75rem; padding: 0; }
+.recolhida .menu-lateral__logo { display: none; }
+.recolhida .menu-lateral__simbolo { display: block; }
+.recolhida .menu-lateral__rotulo { height: 0; padding: 0; overflow: hidden; }
+.recolhida .menu-lateral__grupo + .menu-lateral__rotulo { margin-top: 0.25rem; padding-top: 0.75rem; border-top: 1px solid var(--cor-borda); height: auto; font-size: 0; }
+.recolhida .menu-lateral__item { justify-content: center; padding: 0; }
+.recolhida .menu-lateral__texto, .recolhida .menu-lateral__nome { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.recolhida .menu-lateral__pessoa { flex-direction: column; gap: 0.5rem; padding: 0.5rem 0; }
+
+@media (max-width: 1024px) {
+  .menu-lateral, .recolhida .menu-lateral { position: fixed; left: 0; top: 0; bottom: 0; z-index: 30; width: 17.5rem; max-width: 85vw; padding: 1rem 0.75rem; background: var(--cor-claro-1); transform: translateX(-100%); visibility: hidden; transition: transform var(--duracao-interface) var(--ease-entrada), visibility 0s linear var(--duracao-interface); }
+  .menu-lateral.aberto { transform: none; visibility: visible; transition: transform var(--duracao-interface) var(--ease-entrada); }
+}
+@media (prefers-reduced-motion: reduce) { .menu-lateral, .menu-lateral.aberto { transition: none; } }
+/* ===== fim do componente: menu-lateral ===== */
+
+/* ===== componente: pagina =====
+   O miolo de uma página de dentro: o cabeçalho (o título, o texto e o período à direita) e os blocos.
+   Toda página do sistema ocupa a largura do painel, com o mesmo padding: 40px em cima e 48px dos lados no desktop, 32px no laptop
+   e no tablet, e 24px em cima e 20px dos lados no celular, para o título e os blocos começarem no mesmo lugar em todas as telas
+   (pedido do usuário em 06/12/2026: o Início ficava centralizado em 1280px e o Funil na largura toda). */
+.pagina { width: 100%; padding: 2.5rem 3rem 3rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.pagina__cabecalho { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+.pagina__titulo { margin: 0; font: var(--peso-titulo) var(--t-h3-grande)/var(--entrelinha-titulo) var(--fonte-titulo); letter-spacing: var(--tracking-titulo); }
+.pagina__texto { margin: 0.5rem 0 0; font-size: 1rem; line-height: 1.5; color: var(--cor-texto-paragrafo); }
+.pagina__periodo { display: inline-flex; align-items: center; gap: 0.5rem; height: 2.5rem; padding: 0 0.75rem; border: 1px solid var(--cor-borda); border-radius: var(--raio); background: var(--cor-superficie); font: 400 var(--t-etq)/1 var(--fonte-mono); letter-spacing: var(--tracking-caixa-alta); text-transform: uppercase; color: var(--cor-escuro-0); }
+.pagina__periodo svg { width: 1rem; height: 1rem; color: var(--neutro-500); }
+.pagina__duas { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.5rem; align-items: start; }
+@media (max-width: 1366px) { .pagina { padding: 2rem; } }
+@media (max-width: 1024px) { .pagina__duas { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 767px) { .pagina { padding: 1.5rem 1.25rem 3rem; gap: 1rem; } }
+/* ===== fim do componente: pagina ===== */
+
+/* ===== componente: painel =====
+   O bloco do painel: a borda de 1px, sem sombra. Os nós quadrados da planta ficam só no site (decisão do usuário em 05/12/2026:
+   o sistema não é uma landing page). O cabeçalho tem o título e, à direita, o detalhe. */
+.painel { position: relative; border: 1px solid var(--cor-borda); border-radius: var(--raio); background: var(--cor-superficie); }
+.painel__topo { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1rem; min-height: 3.5rem; padding: 0.5rem 1.5rem; border-bottom: 1px solid var(--cor-borda); }
+.painel__titulo { margin: 0; font: var(--peso-titulo) 1rem/1.3 var(--fonte-titulo); letter-spacing: -0.01em; color: var(--cor-escuro-0); }
+.painel__detalhe { font-size: var(--t-nota); color: var(--cor-texto-paragrafo); }
+.painel__corpo { padding: 1.5rem; }
+@media (max-width: 767px) { .painel__topo { padding: 0.75rem 1rem; } .painel__corpo { padding: 1rem; } }
+/* ===== fim do componente: painel ===== */
+
+/* ===== componente: numeros =====
+   A faixa dos números principais, pelo padrão do Uniswap: sem um card para cada número, separados pelas divisões
+   tracejadas da planta. Cada número tem o rótulo, o valor, a comparação (seta e palavra, nunca só a cor) e a linha do período. */
+.numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.numeros__item { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.5rem; }
+.numeros__item + .numeros__item { border-left: var(--linha-tracejada); }
+.numeros__rotulo { font: 400 var(--t-etq)/1 var(--fonte-mono); letter-spacing: var(--tracking-caixa-alta); text-transform: uppercase; color: var(--neutro-500); }
+.numeros__valor { margin-top: 0.25rem; font: var(--peso-titulo) 2.25rem/1 var(--fonte-titulo); letter-spacing: var(--tracking-titulo); font-variant-numeric: tabular-nums; color: var(--cor-escuro-0); }
+.numeros__valor small { margin-left: 0.25rem; font-size: 1rem; font-weight: var(--peso-regular); letter-spacing: 0; color: var(--cor-texto-paragrafo); }
+.numeros__comparacao { display: flex; align-items: center; gap: 0.375rem; flex-wrap: wrap; font-size: var(--t-nota); color: var(--cor-texto-paragrafo); }
+.numeros__variacao { display: inline-flex; align-items: center; gap: 0.25rem; font-weight: var(--peso-medio); color: var(--cor-escuro-0); }
+.numeros__variacao svg { width: 0.875rem; height: 0.875rem; }
+.numeros__variacao--sobe { color: var(--cor-destaque); }
+.numeros__tendencia { margin-top: auto; }
+.numeros__linha { display: block; width: 100%; height: 2rem; margin-top: 0.5rem; color: var(--cor-destaque); }
+@media (max-width: 1024px) {
+  .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .numeros__item:nth-child(3) { border-left: 0; }
+  .numeros__item:nth-child(n + 3) { border-top: var(--linha-tracejada); }
+}
+@media (max-width: 767px) { .numeros__item { padding: 1rem; } .numeros__valor { font-size: 1.75rem; } }
+/* ===== fim do componente: numeros ===== */
+
+/* ===== componente: funil =====
+   As etapas do funil em barras horizontais, cada uma com a quantidade e a conversão para a seguinte (padrão do Pipedrive). */
+.funil { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.funil__etapa { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr) 2.5rem; align-items: center; gap: 1rem; }
+.funil__nome { font-size: var(--t-nota); color: var(--cor-escuro-0); }
+.funil__trilho { height: 1.5rem; background: var(--cor-card); }
+.funil__barra { display: block; height: 100%; width: var(--parte); background: var(--cor-destaque); }
+.funil__etapa:last-child .funil__barra { background: var(--azul-800); }
+.funil__valor { font: var(--peso-titulo) 1rem/1 var(--fonte); text-align: right; font-variant-numeric: tabular-nums; }
+.funil__conversao { grid-column: 2; margin: -0.25rem 0 0; font: 400 0.75rem/1 var(--fonte-mono); letter-spacing: 0.02em; color: var(--neutro-500); }
+@media (max-width: 767px) { .funil__etapa { grid-template-columns: minmax(0, 1fr) 2.5rem; gap: 0.5rem 1rem; } .funil__nome { grid-column: 1 / -1; } .funil__trilho { grid-column: 1; } .funil__conversao { grid-column: 1; } }
+/* ===== fim do componente: funil ===== */
+
+/* ===== componente: barras =====
+   Uma lista de partes de um total, cada linha com o nome, o número, a parte e uma barra fina (padrão das listas do Fey). */
+.barras { display: grid; margin: 0; padding: 0; list-style: none; }
+.barras__item { display: grid; grid-template-columns: minmax(0, 1fr) auto 3rem; align-items: center; gap: 0.5rem 1rem; padding: 0.75rem 0; }
+.barras__item + .barras__item { border-top: var(--linha-tracejada); }
+.barras__item:first-child { padding-top: 0; }
+.barras__nome { display: flex; align-items: center; gap: 0.5rem; font-size: var(--t-nota); color: var(--cor-escuro-0); }
+.barras__valor { font: var(--peso-titulo) 1rem/1 var(--fonte); font-variant-numeric: tabular-nums; }
+.barras__parte { font: 400 0.75rem/1 var(--fonte-mono); text-align: right; color: var(--neutro-500); }
+.barras__trilho { grid-column: 1 / -1; height: 0.25rem; background: var(--cor-card); }
+.barras__trilho span { display: block; height: 100%; width: var(--parte); background: var(--cor-destaque); }
+/* ===== fim do componente: barras ===== */
+
+/* ===== componente: abas =====
+   As abas que filtram uma lista, com a quantidade ao lado do nome (padrão do Uniswap). As setas do teclado andam entre elas. */
+.abas { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+.abas__aba { display: inline-flex; align-items: center; gap: 0.5rem; height: 2.5rem; padding: 0 0.75rem; border: 1px solid transparent; border-radius: var(--raio); background: transparent; font: var(--peso-regular) var(--t-nota)/1 var(--fonte); color: var(--cor-texto-paragrafo); cursor: pointer; transition: background-color var(--duracao-interface) var(--ease-entrada), color var(--duracao-interface) var(--ease-entrada); }
+.abas__aba:hover { background: var(--cor-card); color: var(--cor-escuro-0); }
+.abas__aba:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: -2px; }
+.abas__aba[aria-selected="true"] { border-color: var(--cor-borda); background: var(--cor-card); color: var(--cor-escuro-0); font-weight: var(--peso-medio); }
+.abas__quantidade { font: 400 0.75rem/1 var(--fonte-mono); color: var(--neutro-500); }
+/* ===== fim do componente: abas ===== */
+
+/* ===== componente: tabela =====
+   A lista em linhas, pelo padrão do Uniswap e do Attio: o cabeçalho em mono, a primeira coluna com o nome em destaque e o detalhe
+   embaixo, os números alinhados à direita e a linha inteira clicável. Em tela estreita, ela rola de lado dentro do próprio bloco. */
+.tabela { position: relative; overflow-x: auto; }
+.tabela table { width: 100%; min-width: 60rem; border-collapse: collapse; }
+.tabela th { height: 2.5rem; padding: 0 1rem; border-bottom: 1px solid var(--cor-borda); background: var(--cor-claro-0); font: 400 0.75rem/1 var(--fonte-mono); letter-spacing: var(--tracking-caixa-alta); text-transform: uppercase; color: var(--neutro-500); text-align: left; white-space: nowrap; }
+.tabela td { height: 4rem; padding: 0 1rem; border-bottom: 1px solid var(--cor-borda); font-size: var(--t-nota); color: var(--cor-texto-paragrafo); white-space: nowrap; }
+.tabela tr:last-child td { border-bottom: 0; }
+.tabela th:first-child, .tabela td:first-child { padding-left: 1.5rem; }
+.tabela th:last-child, .tabela td:last-child { padding-right: 1.5rem; }
+.tabela .tabela__numero { text-align: right; font-variant-numeric: tabular-nums; }
+.tabela tbody tr { cursor: pointer; transition: background-color var(--duracao-interface) var(--ease-entrada); }
+.tabela tbody tr:hover { background: var(--cor-claro-0); }
+.tabela__principal { display: grid; gap: 0.25rem; }
+.tabela__principal a, .tabela__principal strong { font-size: 0.9375rem; font-weight: var(--peso-medio); color: var(--cor-escuro-0); text-decoration: none; }
+.tabela__principal a:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 2px; border-radius: var(--raio-p); }
+.tabela__alerta { display: inline-flex; align-items: center; gap: 0.375rem; font-weight: var(--peso-medio); color: var(--cor-erro); }
+.tabela__alerta svg { width: 1rem; height: 1rem; }
+.tabela__vazio { display: grid; justify-items: center; gap: 0.5rem; padding: 3rem 1.5rem; text-align: center; }
+.tabela__vazio strong { font-size: 1rem; font-weight: var(--peso-medio); color: var(--cor-escuro-0); }
+.tabela__vazio p { margin: 0; font-size: var(--t-nota); color: var(--cor-texto-paragrafo); }
+@media (max-width: 767px) { .tabela th:first-child, .tabela td:first-child { padding-left: 1rem; } }
+/* ===== fim do componente: tabela ===== */
+
+/* ===== componente: filtros =====
+   A barra em cima de uma lista, pelo padrão do Stripe, do Calendly e do Remote no Mobbin (1-descoberta/pesquisa/leads.md): a busca
+   com a lupa, os filtros em listas curtas, o "Limpar filtros" só quando algum está ligado e, à direita, quantos itens aparecem. */
+.filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--cor-borda); }
+.filtros__busca { position: relative; flex: 1 1 16rem; max-width: 24rem; }
+.filtros__busca svg { position: absolute; left: 0.75rem; top: 50%; width: 1rem; height: 1rem; margin-top: -0.5rem; color: var(--neutro-500); pointer-events: none; }
+.filtros__busca .campo__entrada { width: 100%; padding-left: 2.5rem; }
+.filtros__busca .campo__entrada::-webkit-search-cancel-button { cursor: pointer; }
+.filtros__limpar { min-height: 2.5rem; font-size: var(--t-nota); }
+.filtros__total { margin-left: auto; font-size: var(--t-nota); color: var(--cor-texto-paragrafo); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 767px) {
+  .filtros { padding: 1rem; }
+  .filtros__busca { flex-basis: 100%; max-width: none; }
+  .filtros select { flex: 1; }
+  .filtros__total { flex-basis: 100%; margin-left: 0; }
+}
+/* ===== fim do componente: filtros ===== */
+
+/* ===== componente: tabela-ordenar =====
+   O cabeçalho de uma coluna que ordena a lista: o clique ordena por ela, e o segundo clique inverte. A seta mostra o sentido, e o
+   aria-sort do cabeçalho diz o mesmo para o leitor de tela. */
+.tabela__ordenar { display: inline-flex; align-items: center; gap: 0.25rem; height: 2rem; margin: 0 -0.5rem; padding: 0 0.5rem; border: 0; border-radius: var(--raio); background: transparent; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; cursor: pointer; transition: background-color var(--duracao-interface) var(--ease-entrada), color var(--duracao-interface) var(--ease-entrada); }
+.tabela__ordenar:hover { background: var(--cor-claro-2); color: var(--cor-escuro-0); }
+.tabela__ordenar:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: -2px; }
+.tabela__ordenar svg { width: 0.875rem; height: 0.875rem; opacity: 0.4; transition: transform var(--duracao-interface) var(--ease-entrada); }
+th[aria-sort="ascending"] .tabela__ordenar, th[aria-sort="descending"] .tabela__ordenar { color: var(--cor-escuro-0); }
+th[aria-sort="ascending"] .tabela__ordenar svg, th[aria-sort="descending"] .tabela__ordenar svg { opacity: 1; }
+th[aria-sort="ascending"] .tabela__ordenar svg { transform: rotate(180deg); }
+/* ===== fim do componente: tabela-ordenar ===== */
+
+/* ===== componente: selo =====
+   A etapa ou o estado, em texto com o marcador quadrado da planta na cor da etapa. */
+.selo { display: inline-flex; align-items: center; gap: 0.5rem; height: 1.75rem; padding: 0 0.5rem; border: 1px solid var(--cor-borda); border-radius: var(--raio); background: var(--cor-superficie); font-size: 0.8125rem; color: var(--cor-escuro-0); white-space: nowrap; }
+.selo::before { content: ''; flex: none; width: 0.375rem; height: 0.375rem; background: var(--neutro-400); }
+.selo--inicio::before { background: var(--azul-300); }
+.selo--meio::before { background: var(--azul-500); }
+.selo--fim::before { background: var(--azul-800); }
+.selo--ganho { border-color: var(--cor-destaque); background: var(--cor-destaque-fundo); }
+.selo--ganho::before { background: var(--cor-destaque); }
+.selo--alerta { border-color: var(--cor-erro); color: var(--cor-erro); }
+.selo--alerta::before { background: var(--cor-erro); }
+.selo--atencao::before { background: var(--cor-erro); } /* atenção: o marcador vermelho, com o texto e a borda normais (o risco tem tudo vermelho) */
+/* ===== fim do componente: selo ===== */
+
+/* ===== componente: avatar =====
+   As iniciais da pessoa num quadrado de cantos quase retos (a marca não usa o círculo). */
+.avatar { display: inline-grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: var(--raio); background: var(--cor-destaque-suave); font: var(--peso-medio) 0.75rem/1 var(--fonte); color: var(--azul-700); }
+.avatar--p { width: 1.5rem; height: 1.5rem; font-size: 0.6875rem; }
+/* ===== fim do componente: avatar ===== */
+
+/* ===== componente: botao-p =====
+   O botão menor (40px), na largura do texto, para a barra de uma página, a gaveta e o rodapé de uma janela. */
+.botao--p { width: auto; height: 2.5rem; padding: 0 1rem; font-size: var(--t-nota); }
+.botao--p svg { width: 1rem; height: 1rem; }
+/* ===== fim do componente: botao-p ===== */
+
+/* ===== componente: campo-variacoes =====
+   O campo de texto longo (a nota de passagem) e o campo menor, de 40px, para a escolha da etapa na gaveta. */
+.campo__entrada--texto { height: auto; min-height: 7.5rem; padding: 0.75rem 1rem; line-height: 1.5; resize: vertical; }
+select.campo__entrada { cursor: pointer; }
+.campo__entrada--p { width: auto; height: 2.5rem; padding: 0 0.5rem; font-size: var(--t-nota); }
+/* ===== fim do componente: campo-variacoes ===== */
+
+/* ===== componente: pagina-larga =====
+   A página que ocupa a largura e a altura da tela inteira, como o funil: o quadro rola de lado dentro dela, e a página não rola. */
+.estrutura__pagina--cheia { display: flex; flex-direction: column; height: calc(100vh - 1rem); min-height: 0; overflow: hidden; }
+.pagina--larga { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: 1.5rem; } /* embaixo, só o respiro do quadro, que rola dentro da página */
+.pagina__ferramentas { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; flex-wrap: wrap; }
+.pagina__resumo { margin: 0; font-size: var(--t-nota); color: var(--cor-texto-paragrafo); }
+.pagina__resumo strong { font-weight: var(--peso-medio); color: var(--cor-escuro-0); font-variant-numeric: tabular-nums; }
+.pagina__area { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.pagina__area > * { flex: 1; min-height: 0; }
+.pagina__area > .painel { flex: none; }
+@media (max-width: 1024px) { .estrutura__pagina--cheia { height: 100vh; } }
+@media (max-width: 767px) {
+  .estrutura__pagina--cheia { height: auto; overflow: visible; }
+  .pagina--larga .pagina__cabecalho { align-items: flex-start; }
+}
+/* ===== fim do componente: pagina-larga ===== */
+
+/* ===== componente: kanban =====
+   O funil em colunas, pelo padrão do folk, do Square e do Productboard no Mobbin (1-descoberta/pesquisa/funil.md): uma coluna por etapa,
+   com o marcador quadrado no tom de azul da etapa, o nome, a quantidade e quem cuida dela; os cards com a borda de 1px, sem sombra.
+   As colunas têm no mínimo 272px e crescem para preencher a largura da página, sem sobrar espaço à direita nos monitores largos
+   (pedido do usuário em 06/12/2026); quando não cabem, o quadro rola de lado, e cada coluna rola para baixo. Arrastar um card mostra a coluna de destino tracejada em azul e, embaixo,
+   a área para marcar como perdido. No celular, cada coluna ocupa quase a tela e encaixa na rolagem; mover é pela gaveta do lead. */
+.kanban { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(17rem, 1fr); gap: 0.75rem; overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 0.5rem; }
+.kanban__coluna { display: flex; flex-direction: column; min-height: 0; border: 1px solid transparent; border-radius: var(--raio); background: var(--cor-claro-1); transition: border-color var(--duracao-interface) var(--ease-entrada), background-color var(--duracao-interface) var(--ease-entrada); }
+.kanban__coluna--alvo { border-color: var(--cor-destaque); border-style: dashed; background: var(--cor-destaque-fundo); }
+.kanban__topo { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.25rem 0.5rem; padding: 0.75rem 0.75rem 0.5rem; }
+.kanban__marca { width: 0.5rem; height: 0.5rem; background: var(--tom, var(--neutro-400)); }
+.kanban__nome { margin: 0; overflow: hidden; font: var(--peso-titulo) var(--t-nota)/1.3 var(--fonte); color: var(--cor-escuro-0); text-overflow: ellipsis; white-space: nowrap; }
+.kanban__quantidade { font: 400 0.75rem/1 var(--fonte-mono); color: var(--neutro-500); font-variant-numeric: tabular-nums; }
+.kanban__dono { grid-column: 2 / -1; display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.75rem; line-height: 1.3; color: var(--neutro-500); }
+.kanban__soma { font-weight: var(--peso-medio); color: var(--cor-escuro-0); font-variant-numeric: tabular-nums; }
+.kanban__lista { flex: 1; min-height: 0; display: grid; align-content: start; gap: 0.5rem; padding: 0.25rem 0.5rem 0.5rem; overflow-y: auto; }
+.kanban__vazio { margin: 0 0.5rem 0.5rem; padding: 1.5rem 1rem; border: 1px dashed var(--cor-borda); border-radius: var(--raio); font-size: 0.8125rem; color: var(--neutro-500); text-align: center; }
+.kanban__lista:not(:empty) + .kanban__vazio { display: none; }
+.kanban__cartao { position: relative; display: grid; gap: 0.5rem; padding: 0.75rem; border: 1px solid var(--cor-borda); border-radius: var(--raio); background: var(--cor-superficie); cursor: grab; transition: border-color var(--duracao-interface) var(--ease-entrada), opacity var(--duracao-interface) var(--ease-entrada); }
+.kanban__cartao:hover { border-color: var(--neutro-400); }
+.kanban__cartao:active { cursor: grabbing; }
+.kanban__cartao--arrastando { opacity: 0.4; }
+.kanban__cartao--novo { border-color: var(--cor-destaque); }
+.kanban__abrir { justify-self: start; padding: 0; border: 0; background: none; font: var(--peso-medio) 0.9375rem/1.3 var(--fonte); color: var(--cor-escuro-0); text-align: left; cursor: pointer; }
+.kanban__abrir::after { content: ''; position: absolute; inset: 0; border-radius: var(--raio); }
+.kanban__abrir:focus-visible { outline: none; }
+.kanban__abrir:focus-visible::after { outline: 2px solid var(--cor-foco); outline-offset: 2px; }
+.kanban__setor { font-size: 0.8125rem; color: var(--cor-texto-paragrafo); }
+.kanban__extra { justify-self: start; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; color: var(--cor-escuro-0); }
+.kanban__extra svg { flex: none; width: 1rem; height: 1rem; color: var(--cor-destaque); }
+.kanban__valor { font: var(--peso-titulo) 1rem/1 var(--fonte); font-variant-numeric: tabular-nums; }
+.kanban__rodape { display: flex; align-items: center; gap: 0.5rem; padding-top: 0.5rem; border-top: var(--linha-tracejada); }
+.kanban__origem { font: 400 0.75rem/1 var(--fonte-mono); letter-spacing: var(--tracking-caixa-alta); text-transform: uppercase; color: var(--neutro-500); }
+.kanban__tempo { margin-left: auto; font-size: 0.75rem; color: var(--neutro-500); }
+.kanban__soltar { position: fixed; left: 50%; bottom: 1.5rem; z-index: 25; display: none; align-items: center; gap: 0.5rem; padding: 1rem 1.5rem; border: 1px dashed var(--cor-erro); border-radius: var(--raio); background: var(--cor-superficie); font-size: var(--t-nota); color: var(--cor-erro); transform: translateX(-50%); }
+.kanban__soltar svg { width: 1.25rem; height: 1.25rem; }
+.kanban--arrastando .kanban__soltar { display: flex; }
+.kanban__soltar.kanban__coluna--alvo { border-style: solid; background: var(--cor-superficie); }
+@media (max-width: 767px) {
+  .kanban { grid-auto-columns: 82vw; scroll-snap-type: x mandatory; scroll-padding: 0 1.25rem; }
+  .kanban__coluna { scroll-snap-align: start; max-height: 75vh; }
+}
+@media (prefers-reduced-motion: reduce) { .kanban__coluna, .kanban__cartao { transition: none; } }
+/* ===== fim do componente: kanban ===== */
+
+/* ===== componente: gaveta =====
+   O lead aberto por cima do quadro, à direita, pelo padrão do folk: o funil continua atrás, e a pessoa volta para ele no Esc, no X
+   ou no clique fora. Em cima, a etapa, o nome e as ações (avançar, trocar a etapa, marcar como perdido); embaixo, os dados,
+   a nota de passagem e o histórico. É um <dialog> modal, que prende o foco dentro dela. No celular, ocupa a tela. */
+.gaveta { position: fixed; inset: 0 0 0 auto; width: 30rem; max-width: 100vw; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; border-left: 1px solid var(--cor-borda); background: var(--cor-claro-0); color: var(--cor-escuro-0); }
+.gaveta[open] { display: flex; flex-direction: column; animation: gaveta-entrar var(--duracao-interface) var(--ease-entrada); }
+.gaveta::backdrop { background: rgb(7 12 28 / 0.24); }
+@keyframes gaveta-entrar { from { transform: translateX(14px); opacity: 0; } }
+.gaveta__topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1.5rem 1.5rem 1rem; }
+.gaveta__titulo:focus { outline: none; } /* recebe o foco ao abrir, para o leitor de tela começar pelo nome do lead */
+.gaveta__titulo { margin: 0.75rem 0 0; font: var(--peso-titulo) var(--t-h3)/1.25 var(--fonte-titulo); letter-spacing: -0.01em; text-wrap: balance; }
+.gaveta__subtitulo { margin: 0.25rem 0 0; font-size: var(--t-nota); color: var(--cor-texto-paragrafo); }
+.gaveta__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0 1.5rem 1.5rem; border-bottom: 1px solid var(--cor-borda); }
+.gaveta__etapa { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--t-nota); color: var(--cor-texto-paragrafo); }
+.gaveta__perder { min-height: 2.5rem; font-size: var(--t-nota); color: var(--cor-erro); }
+.gaveta__corpo { flex: 1; overflow-y: auto; padding: 0 1.5rem 2rem; }
+.gaveta__aviso { margin: 1.5rem 0 0; display: block; }
+.gaveta__bloco { padding: 1.5rem 0; }
+.gaveta__bloco + .gaveta__bloco { border-top: var(--linha-tracejada); }
+.gaveta__rotulo { margin: 0 0 1rem; font: 400 var(--t-etq)/1 var(--fonte-mono); letter-spacing: var(--tracking-caixa-alta); text-transform: uppercase; color: var(--neutro-500); }
+.gaveta__nota { margin: 0; font-size: var(--t-nota); line-height: 1.6; color: var(--cor-texto-paragrafo); white-space: pre-line; }
+@media (max-width: 767px) { .gaveta { width: 100vw; border-left: 0; } .gaveta__topo { padding: 1rem 1.25rem; } .gaveta__acoes, .gaveta__corpo { padding-left: 1.25rem; padding-right: 1.25rem; } }
+@media (prefers-reduced-motion: reduce) { .gaveta[open] { animation: none; } }
+/* ===== fim do componente: gaveta ===== */
+
+/* ===== componente: dados =====
+   A lista de dados de um registro: o nome do dado à esquerda, em cinza, e o valor à direita. Empilhada, o nome fica em cima. */
+.dados { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0.75rem 1rem; margin: 0; font-size: var(--t-nota); line-height: 1.5; }
+.dados dt { color: var(--neutro-500); }
+.dados dd { margin: 0; color: var(--cor-escuro-0); overflow-wrap: anywhere; }
+.dados--empilhados { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+.dados--empilhados dd + dt { margin-top: 0.75rem; }
+@media (max-width: 767px) { .dados { grid-template-columns: 7rem minmax(0, 1fr); } }
+/* ===== fim do componente: dados ===== */
+
+/* ===== componente: historico =====
+   O que aconteceu com o registro, do mais novo para o mais antigo, cada item com o marcador quadrado da planta. */
+.historico { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.historico li { display: grid; grid-template-columns: 0.375rem minmax(0, 1fr); gap: 0.25rem 0.75rem; font-size: var(--t-nota); line-height: 1.5; color: var(--cor-escuro-0); }
+.historico li::before { content: ''; width: 0.375rem; height: 0.375rem; margin-top: 0.5rem; background: var(--azul-300); }
+.historico li:first-child::before { background: var(--cor-destaque); }
+.historico time { grid-column: 2; font-size: 0.75rem; color: var(--neutro-500); }
+/* ===== fim do componente: historico ===== */
+
+/* ===== componente: janela =====
+   A janela que pede o que falta antes de uma ação (o dia e a nota da passagem, o motivo da perda), pelo padrão do folk, do VEED e do
+   Recraft: o título com a pergunta, o texto com a consequência, os campos e, no rodapé, o cancelar e a ação. Um <dialog> modal. */
+.janela { width: 32rem; max-width: calc(100vw - 2rem); max-height: calc(100vh - 2rem); padding: 0; border: 1px solid var(--cor-borda); border-radius: var(--raio-casca); background: var(--cor-claro-0); color: var(--cor-escuro-0); box-shadow: var(--sombra-flutua); }
+.janela[open] { animation: janela-entrar var(--duracao-interface) var(--ease-entrada); }
+.janela::backdrop { background: rgb(7 12 28 / 0.4); }
+@keyframes janela-entrar { from { transform: scale(0.96); opacity: 0; } }
+.janela__form { display: flex; flex-direction: column; max-height: calc(100vh - 2rem); }
+.janela__topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1.5rem 1.5rem 0; }
+.janela__titulo { margin: 0; font: var(--peso-titulo) var(--t-h3)/1.25 var(--fonte-titulo); letter-spacing: -0.01em; text-wrap: balance; }
+.janela__texto { margin: 0.5rem 0 0; font-size: var(--t-nota); line-height: 1.5; color: var(--cor-texto-paragrafo); }
+.janela__texto strong { font-weight: var(--peso-medio); color: var(--cor-escuro-0); }
+.janela__corpo { display: grid; gap: 1.25rem; padding: 1.5rem; overflow-y: auto; }
+.janela__dupla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+.janela__rodape { display: flex; justify-content: flex-end; gap: 0.75rem; padding: 1rem 1.5rem; border-top: 1px solid var(--cor-borda); }
+@media (max-width: 767px) { .janela__dupla { grid-template-columns: minmax(0, 1fr); } .janela__topo { padding: 1.25rem 1.25rem 0; } .janela__corpo { padding: 1.25rem; } .janela__rodape { padding: 1rem 1.25rem; } }
+@media (prefers-reduced-motion: reduce) { .janela[open] { animation: none; } }
+/* ===== fim do componente: janela ===== */
+
+/* ===== componente: opcoes =====
+   A escolha de uma opção entre poucas, em linhas com a borda de 1px (o motivo da perda): o nome e, à direita, o que ele quer dizer.
+   A escolhida fica com a borda azul e o fundo azul-claro, e o rádio continua visível. */
+.opcoes { display: grid; gap: 0.5rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.opcoes legend { margin-bottom: 0.5rem; padding: 0; }
+.opcao { display: flex; align-items: center; gap: 0.75rem; min-height: 3rem; padding: 0.5rem 1rem; border: 1px solid var(--cor-borda); border-radius: var(--raio); background: var(--cor-superficie); font-size: var(--t-nota); color: var(--cor-escuro-0); cursor: pointer; transition: border-color var(--duracao-interface) var(--ease-entrada), background-color var(--duracao-interface) var(--ease-entrada); }
+.opcao:hover { border-color: var(--neutro-400); }
+.opcao:has(input:checked) { border-color: var(--cor-destaque); background: var(--cor-destaque-fundo); }
+.opcao:has(input:focus-visible) { outline: 2px solid var(--cor-foco); outline-offset: 2px; }
+.opcao input { flex: none; width: 1rem; height: 1rem; margin: 0; accent-color: var(--cor-destaque); }
+.opcao__detalhe { margin-left: auto; font-size: 0.75rem; color: var(--neutro-500); text-align: right; }
+.campo-rotulado--erro .opcao { border-color: var(--cor-erro); }
+@media (max-width: 767px) { .opcao { flex-wrap: wrap; } .opcao__detalhe { margin-left: 0; padding-left: 2rem; text-align: left; flex-basis: 100%; } }
+/* ===== fim do componente: opcoes ===== */
+
+/* ===== componente: tabela-variacoes =====
+   O que a tabela ganhou com as propostas, os clientes e os projetos: o próximo passo em duas linhas (o quando em destaque e o quê
+   embaixo, com o botão ou o link da ação), o número com o detalhe embaixo, alinhado à direita, e o link discreto dentro da linha. */
+.tabela__passo { display: grid; justify-items: start; gap: 0.25rem; white-space: normal; min-width: 14rem; }
+.tabela__passo--curto { min-width: 10rem; }
+.tabela__passo strong { font-weight: var(--peso-medio); color: var(--cor-escuro-0); }
+.tabela__passo .botao { margin-top: 0.25rem; }
+.tabela__principal--direita { justify-items: end; }
+.tabela__link { font-size: var(--t-nota); color: var(--cor-destaque); text-underline-offset: 0.2em; }
+.tabela__link:hover { color: var(--azul-800); }
+.tabela__link:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 2px; border-radius: var(--raio-p); }
+.tabela:has(.tabela__passo) td { height: auto; padding-top: 1rem; padding-bottom: 1rem; }
+/* ===== fim do componente: tabela-variacoes ===== */
+
+/* ===== componente: confirmacao ===== */
+/* o reforço triplo de cada diagnóstico (processo de vendas, parte 5.4): três passos em linha, com o marcador quadrado do selo */
+.confirmacao { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0.25rem 0 0; padding: 0; list-style: none; font-size: 0.75rem; color: var(--neutro-500); }
+.confirmacao__passo { display: inline-flex; align-items: center; gap: 0.375rem; }
+.confirmacao__passo::before { content: ''; flex: none; width: 0.375rem; height: 0.375rem; border: 1px solid var(--neutro-400); }
+.confirmacao__passo--feito { color: var(--cor-escuro-0); }
+.confirmacao__passo--feito::before { border-color: var(--cor-destaque); background: var(--cor-destaque); }
+.confirmacao__passo--alerta { color: var(--cor-erro); }
+.confirmacao__passo--alerta::before { border-color: var(--cor-erro); background: var(--cor-erro); }
+/* ===== fim do componente: confirmacao ===== */
+
+/* ===== componente: gargalo ===== */
+/* o gargalo do placar (processo de vendas, parte 10.4): a métrica mais longe da faixa e o que fazer, em cima da tabela */
+.gargalo { display: grid; gap: 0.5rem; margin: 1.5rem 1.5rem 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--cor-erro); border-left-width: 2px; border-radius: var(--raio); background: var(--cor-superficie); }
+.gargalo__rotulo { font: 400 0.75rem/1 var(--fonte-mono); letter-spacing: var(--tracking-caixa-alta); text-transform: uppercase; color: var(--cor-erro); }
+.gargalo__titulo { font: var(--peso-titulo) 1rem/1.35 var(--fonte-titulo); letter-spacing: -0.01em; color: var(--cor-escuro-0); }
+.gargalo__texto { max-width: 48rem; margin: 0; font-size: var(--t-nota); line-height: 1.5; color: var(--cor-texto-paragrafo); }
+@media (max-width: 767px) { .gargalo { margin: 1rem; } }
+/* a tabela só de leitura: as linhas não abrem nada */
+.tabela--leitura tbody tr { cursor: default; }
+.tabela--leitura tbody tr:hover { background: none; }
+/* ===== fim do componente: gargalo ===== */
+
+/* ===== componente: agenda =====
+   Os diagnósticos por dia, pelo padrão do Calendly e do Meetup no Mobbin (1-descoberta/pesquisa/diagnosticos.md): o dia em cima, com
+   a distância ("em 3 dias"), e cada conversa numa linha com o horário à esquerda, o lead, o closer e a nota no meio e, à direita,
+   a situação e as ações. A linha inteira abre o lead. No celular, o horário fica em cima e as ações embaixo. */
+.agenda { display: grid; }
+.agenda__dia + .agenda__dia { border-top: 1px solid var(--cor-borda); }
+.agenda__data { display: flex; align-items: baseline; gap: 0.5rem; margin: 0; padding: 1.25rem 1.5rem 0.5rem; font: var(--peso-titulo) 1rem/1.3 var(--fonte-titulo); letter-spacing: -0.01em; color: var(--cor-escuro-0); }
+.agenda__data span { font: 400 0.75rem/1 var(--fonte-mono); letter-spacing: var(--tracking-caixa-alta); text-transform: uppercase; color: var(--neutro-500); }
+.agenda__lista { margin: 0; padding: 0 0 0.75rem; list-style: none; }
+.agenda__item { display: grid; grid-template-columns: 5rem minmax(0, 1fr) auto; align-items: center; gap: 1rem 1.5rem; padding: 1rem 1.5rem; cursor: pointer; transition: background-color var(--duracao-interface) var(--ease-entrada); }
+.agenda__item:hover { background: var(--cor-claro-0); }
+.agenda__item + .agenda__item { border-top: var(--linha-tracejada); }
+.agenda__hora { display: grid; gap: 0.25rem; padding-left: 0.75rem; border-left: 2px solid var(--cor-destaque); }
+.agenda__hora strong { font: var(--peso-titulo) 1rem/1 var(--fonte); font-variant-numeric: tabular-nums; color: var(--cor-escuro-0); }
+.agenda__hora span { font-size: 0.75rem; color: var(--neutro-500); }
+.agenda__lead { display: grid; justify-items: start; gap: 0.25rem; min-width: 0; }
+.agenda__nome { font: var(--peso-medio) 0.9375rem/1.3 var(--fonte); color: var(--cor-escuro-0); text-decoration: none; }
+.agenda__nome:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 2px; border-radius: var(--raio-p); }
+.agenda__detalhe { font-size: var(--t-nota); color: var(--cor-texto-paragrafo); }
+.agenda__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.25rem; font-size: 0.8125rem; color: var(--cor-texto-paragrafo); }
+.agenda__nota { display: inline-flex; align-items: center; gap: 0.375rem; margin-left: 0.5rem; color: var(--cor-escuro-0); }
+.agenda__nota svg { width: 1rem; height: 1rem; color: var(--cor-destaque); }
+.agenda__situacao { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem 0.75rem; }
+.agenda__faltou { min-height: 2.5rem; font-size: var(--t-nota); color: var(--cor-erro); }
+.agenda__prazo { font-size: 0.8125rem; color: var(--cor-texto-paragrafo); }
+@media (max-width: 767px) {
+  .agenda__data { padding: 1rem 1rem 0.5rem; }
+  .agenda__item { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; padding: 1rem; }
+  .agenda__situacao { justify-content: flex-start; }
+  .agenda__nota { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .agenda__item { transition: none; } }
+/* ===== fim do componente: agenda ===== */
+
+/* ===== componente: hepta =====
+   A etapa do projeto nas seis peças do Método Hepta, como o H do site tem seis peças: as feitas em azul, a atual em azul com a
+   borda e as próximas vazias, com o número e o nome ao lado. O leitor de tela lê "Etapa 3 de 6: Construção". */
+.hepta { display: inline-flex; align-items: center; gap: 0.75rem; }
+.hepta__pecas { display: inline-grid; grid-template-columns: repeat(6, 0.75rem); gap: 0.125rem; }
+.hepta__peca { height: 0.75rem; border: 1px solid var(--cor-borda); background: var(--cor-claro-1); }
+.hepta__peca--feita { border-color: var(--cor-destaque); background: var(--cor-destaque); }
+.hepta__peca--atual { border-color: var(--cor-destaque); background: var(--cor-destaque-fundo); }
+.hepta__nome { font-size: var(--t-nota); color: var(--cor-escuro-0); }
+.hepta__numero { font: 400 0.75rem/1 var(--fonte-mono); color: var(--neutro-500); }
+/* ===== fim do componente: hepta ===== */
+
+/* ===== componente: marcos =====
+   Uma sequência de passos na ficha (o plano dos 90 dias do cliente, as seis etapas do projeto): a linha à esquerda, o quadrado da
+   planta em cada passo, cheio nos feitos, com a borda azul no atual e vazio nos próximos; o quando em cima e o quê embaixo. */
+.marcos { display: grid; margin: 0; padding: 0; list-style: none; }
+.marcos__item { position: relative; display: grid; gap: 0.25rem; padding: 0 0 1.25rem 1.5rem; font-size: var(--t-nota); line-height: 1.5; }
+.marcos__item::before { content: ''; position: absolute; left: 0; top: 0.375rem; width: 0.5rem; height: 0.5rem; border: 1px solid var(--cor-borda); background: var(--cor-claro-0); }
+.marcos__item::after { content: ''; position: absolute; left: 0.25rem; top: 1rem; bottom: 0; width: 1px; background: var(--cor-borda); }
+.marcos__item:last-child { padding-bottom: 0; }
+.marcos__item:last-child::after { display: none; }
+.marcos__item--feito::before { border-color: var(--cor-destaque); background: var(--cor-destaque); }
+.marcos__item--atual::before { border-color: var(--cor-destaque); background: var(--cor-destaque-fundo); }
+.marcos__quando { font-size: 0.75rem; color: var(--neutro-500); }
+.marcos__item--atual .marcos__quando { font-weight: var(--peso-medio); color: var(--cor-destaque); }
+.marcos__texto { color: var(--cor-escuro-0); }
+.marcos__item--depois .marcos__texto { color: var(--cor-texto-paragrafo); }
+/* ===== fim do componente: marcos ===== */
+
+/* ===== componente: recebido =====
+   Quanto do contrato já entrou, na tabela dos contratos: o valor com a parte, e um trilho fino embaixo, azul até a parte paga. */
+.recebido { display: grid; gap: 0.5rem; min-width: 9rem; }
+.recebido__valor { font-variant-numeric: tabular-nums; color: var(--cor-escuro-0); }
+.recebido__valor span { color: var(--neutro-500); }
+.recebido__trilho { display: block; height: 0.25rem; background: var(--cor-claro-3); }
+.recebido__trilho span { display: block; width: var(--parte); height: 100%; background: var(--cor-destaque); }
+/* ===== fim do componente: recebido ===== */
+
+/* ===== componente: parcelas =====
+   As parcelas do contrato, na ficha: o nome e quando, o valor, e o estado (paga, vencida ou a data) com o botão para registrar o pagamento. */
+.parcelas { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--cor-borda); }
+.parcelas__item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--cor-borda); font-size: var(--t-nota); line-height: 1.5; }
+.parcelas__nome { display: grid; gap: 0.25rem; }
+.parcelas__nome strong { font-weight: var(--peso-medio); color: var(--cor-escuro-0); }
+.parcelas__nome span { color: var(--cor-texto-paragrafo); }
+.parcelas__valor { font-variant-numeric: tabular-nums; font-weight: var(--peso-medio); color: var(--cor-escuro-0); text-align: right; }
+.parcelas__estado { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.parcelas__quando { color: var(--neutro-500); }
+.parcelas__pagar { min-height: 2.5rem; margin-right: -0.5rem; color: var(--cor-destaque); font-size: var(--t-nota); }
+/* ===== fim do componente: parcelas ===== */
+
+/* ===== componente: saude =====
+   Os quatro sinais da saúde do cliente (playbook 7.2) na ficha: o nome à esquerda e, à direita, a escolha do nível, com o que ele
+   quer dizer escrito ao lado da cor (nunca só a cor). */
+.saude { display: grid; gap: 0.5rem; margin-bottom: 1rem; }
+.saude__sinal { display: grid; grid-template-columns: 6rem minmax(0, 1fr); align-items: center; gap: 1rem; font-size: var(--t-nota); }
+.saude__nome { color: var(--neutro-500); }
+.saude__sinal .campo__entrada--p { width: 100%; }
+/* ===== fim do componente: saude ===== */
+
+/* ===== componente: ficha-lista =====
+   Os itens ligados a um registro na ficha (os projetos de um cliente): o nome como link e, à direita, a etapa. */
+.ficha__lista { display: grid; margin: 0; padding: 0; list-style: none; }
+.ficha__lista li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; font-size: var(--t-nota); color: var(--cor-texto-paragrafo); }
+.ficha__lista li + li { border-top: var(--linha-tracejada); }
+.ficha__lista li:first-child { padding-top: 0; }
+.ficha__lista a, .dados a { font-weight: var(--peso-medio); color: var(--cor-escuro-0); text-underline-offset: 0.2em; }
+.ficha__lista a:hover, .dados a:hover { color: var(--cor-destaque); }
+/* ===== fim do componente: ficha-lista ===== */
+
+/* ===== componente: aviso-flutuante =====
+   O aviso curto que aparece embaixo e some sozinho em 4 segundos (role="status"), sem tirar a pessoa do lugar. */
+.aviso-flutuante { position: fixed; left: 50%; bottom: 1.5rem; z-index: 40; display: flex; align-items: center; gap: 0.75rem; max-width: calc(100vw - 2.5rem); padding: 0.75rem 1rem; border-radius: var(--raio); background: var(--cor-escuro-0); color: var(--cor-branco); font-size: var(--t-nota); transform: translate(-50%, 0.875rem); opacity: 0; pointer-events: none; transition: opacity var(--duracao-interface) var(--ease-entrada), transform var(--duracao-interface) var(--ease-entrada); }
+.aviso-flutuante.visivel { transform: translate(-50%, 0); opacity: 1; }
+.aviso-flutuante svg { flex: none; width: 1.25rem; height: 1.25rem; color: var(--azul-300); }
+@media (prefers-reduced-motion: reduce) { .aviso-flutuante { transition: none; } }
+/* ===== fim do componente: aviso-flutuante ===== */
+
+/* ===== componente: migalhas =====
+   O caminho de volta numa página de registro (Clientes › Engenharia Alvo), pelo padrão do Attio, do Twenty e do Pipedrive no Mobbin
+   (1-descoberta/pesquisa/clientes.md): o nível de cima é um link, e a página atual fica em texto, com aria-current. */
+.migalhas { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem; font-size: var(--t-nota); color: var(--cor-texto-paragrafo); }
+.migalhas a { display: inline-flex; align-items: center; min-height: 2rem; color: var(--cor-texto-paragrafo); text-decoration: none; border-radius: var(--raio-p); transition: color var(--duracao-interface) var(--ease-entrada); }
+.migalhas a:hover { color: var(--cor-destaque); text-decoration: underline; text-underline-offset: 0.2em; }
+.migalhas a:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 2px; }
+.migalhas svg { width: 1rem; height: 1rem; color: var(--neutro-400); }
+.migalhas [aria-current] { color: var(--cor-escuro-0); font-weight: var(--peso-medio); }
+/* ===== fim do componente: migalhas ===== */
+
+/* ===== componente: jornada =====
+   O caminho de um cliente na HeptaCore, do lead ao cliente, em cinco etapas lado a lado, com a data e o detalhe de cada uma
+   (a origem, o closer, a opção da proposta, o valor e o dia dos 90). As feitas com o quadrado azul cheio, a atual com a borda azul.
+   No celular, as etapas descem em duas colunas. */
+.jornada { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.jornada__etapa { position: relative; display: grid; align-content: start; gap: 0.25rem; padding: 1.25rem 1.5rem; font-size: var(--t-nota); line-height: 1.4; }
+.jornada__etapa + .jornada__etapa { border-left: var(--linha-tracejada); }
+.jornada__etapa::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--azul-200); }
+.jornada__etapa--atual::before { background: var(--cor-destaque); }
+.jornada__numero { font: 400 0.75rem/1 var(--fonte-mono); color: var(--neutro-500); }
+.jornada__nome { font-weight: var(--peso-medio); color: var(--cor-escuro-0); }
+.jornada__etapa--atual .jornada__nome, .jornada__etapa--atual .jornada__numero { color: var(--cor-destaque); }
+.jornada__quando { color: var(--cor-escuro-0); }
+.jornada__detalhe { color: var(--cor-texto-paragrafo); }
+@media (max-width: 767px) {
+  .jornada { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jornada__etapa { padding: 1rem; }
+  .jornada__etapa + .jornada__etapa { border-left: 0; }
+  .jornada__etapa:nth-child(even) { border-left: var(--linha-tracejada); }
+  .jornada__etapa:last-child { grid-column: 1 / -1; }
+}
+/* ===== fim do componente: jornada ===== */
+
+/* ===== componente: registro =====
+   A página de um registro (o cliente), pelo padrão do Attio, do Twenty, do Pipedrive e do HubSpot no Mobbin: as abas no meio,
+   num painel, e os dados ao lado, fixos em todas as abas. No tablet e no celular, os dados descem para baixo das abas. */
+.registro__cabecalho { align-items: flex-end; margin-top: 1rem; }
+.registro__cabecalho .selo { margin-bottom: 0.75rem; }
+.registro__titulo:focus { outline: none; }
+.registro__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+[data-com-cliente] { display: grid; gap: 1.5rem; }
+.registro { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1.5rem; align-items: start; }
+.registro__principal { min-width: 0; }
+.registro__lado { display: grid; gap: 1.5rem; }
+.registro__lado .dados { grid-template-columns: 7rem minmax(0, 1fr); }
+.registro__aba { padding: 1.5rem; }
+.registro__aba:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: -2px; }
+.registro__aviso { margin: 0 0 1.5rem; }
+.registro__colunas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2rem; }
+.registro__bloco + .registro__bloco, .registro__colunas + .registro__bloco { margin-top: 1.5rem; padding-top: 1.5rem; border-top: var(--linha-tracejada); }
+.registro__colunas .registro__bloco + .registro__bloco { margin-top: 0; padding-top: 0; border-top: 0; }
+.registro__proximo { display: grid; gap: 0.25rem; margin: 0; font-size: var(--t-nota); line-height: 1.5; color: var(--cor-texto-paragrafo); }
+.registro__proximo strong { font-size: 1rem; font-weight: var(--peso-medio); color: var(--cor-escuro-0); }
+.registro__barra { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem 1rem; margin-bottom: 1.5rem; }
+.registro__aba > .tabela { margin: 0 -1.5rem -1.5rem; border-top: 1px solid var(--cor-borda); }
+.registro__arquivo { display: flex; align-items: center; gap: 0.75rem; }
+.registro__arquivo > svg { width: 1.5rem; height: 1.5rem; flex: none; color: var(--neutro-400); }
+.registro__links { display: inline-flex; gap: 1rem; }
+.registro__links a, .tabela--registro .tabela__link { display: inline-flex; align-items: center; gap: 0.25rem; }
+.tabela--registro .tabela__link svg { width: 0.875rem; height: 0.875rem; }
+.tabela--registro table { min-width: 36rem; }
+.tabela--registro td { height: 3.5rem; }
+.tabela--registro tbody tr { cursor: default; }
+.registro__dica { margin-top: 0.75rem; }
+@media (max-width: 1200px) { .registro { grid-template-columns: minmax(0, 1fr) 18rem; } .registro__colunas { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .registro__colunas .registro__bloco + .registro__bloco { padding-top: 1.5rem; border-top: var(--linha-tracejada); } }
+@media (max-width: 1024px) { .registro { grid-template-columns: minmax(0, 1fr); } .registro__lado { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); } }
+@media (max-width: 767px) { .registro__principal .abas { flex-wrap: nowrap; overflow-x: auto; margin: 0 -1rem; padding: 0 1rem; scrollbar-width: none; } .registro__principal .abas__aba { flex: none; } .registro__aba { padding: 1rem; } .registro__aba > .tabela { margin: 0 -1rem -1rem; } .registro__acoes { width: 100%; } }
+/* ===== fim do componente: registro ===== */
+
+/* ===== componente: mensagem =====
+   Uma mensagem do WhatsApp na página do cliente: o código do modelo (W21) e o nome em cima, com quando usar à direita, o texto
+   como vai ser enviado e as ações (copiar e marcar como enviada). O que só a pessoa sabe fica marcado entre colchetes, para
+   completar antes de enviar. A enviada fica sem as ações, com a data e quem mandou. */
+.mensagens { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.mensagem { display: grid; gap: 0.75rem; padding: 1rem 1.25rem; border: 1px solid var(--cor-borda); border-radius: var(--raio); background: var(--cor-superficie); }
+.mensagem--enviada { background: var(--cor-claro-0); }
+.mensagem__topo { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.mensagem__nome { display: inline-flex; align-items: baseline; gap: 0.5rem; font-size: var(--t-nota); font-weight: var(--peso-medio); color: var(--cor-escuro-0); }
+.mensagem__codigo { font: 400 0.75rem/1 var(--fonte-mono); color: var(--cor-destaque); }
+.mensagem__quando { font-size: 0.75rem; color: var(--neutro-500); }
+.mensagem__texto { margin: 0; font-size: var(--t-nota); line-height: 1.6; color: var(--cor-escuro-0); white-space: pre-line; }
+.mensagem__lacuna { padding: 0 0.125rem; border-radius: 2px; background: var(--azul-100); color: var(--azul-800); }
+.mensagem__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+/* ===== fim do componente: mensagem ===== */
+
+/* ===== componente: historico-tipos =====
+   O histórico que junta coisas de tipos diferentes (a página do cliente): o tipo em mono antes do texto (E-mail, Mensagem, Funil). */
+.historico--tipos li { padding-bottom: 1rem; border-bottom: var(--linha-tracejada); }
+.historico--tipos li:last-child { padding-bottom: 0; border-bottom: 0; }
+.historico__tipo { margin-right: 0.5rem; font: 400 0.75rem/1 var(--fonte-mono); letter-spacing: var(--tracking-caixa-alta); text-transform: uppercase; color: var(--cor-destaque); }
+/* ===== fim do componente: historico-tipos ===== */
+
+/* ===== componente: em-quadro =====
+   Dentro do quadro dos fluxos (fluxos.html) e do protótipo, a tela ocupa o quadro inteiro. */
+.em-quadro body { min-height: 100vh; }
+/* ===== fim do componente: em-quadro ===== */
+
+/* ===== componente: visualmente-escondido ===== */
+.visualmente-escondido { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* ===== fim do componente: visualmente-escondido ===== */

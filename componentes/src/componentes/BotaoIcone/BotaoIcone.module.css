@@ -1,0 +1,6 @@
+/* BotaoIcone · migrado do sistema.css (componente botao-icone), com o visual igual. */
+.botaoIcone { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: var(--raio); background: transparent; color: var(--cor-escuro-0); cursor: pointer; transition: background-color var(--duracao-interface) var(--ease-entrada); }
+.botaoIcone:hover { background: var(--cor-claro-2); }
+.botaoIcone:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: -2px; }
+.botaoIcone:disabled { color: var(--neutro-400); cursor: not-allowed; background: transparent; }
+.botaoIcone svg { width: 1.5rem; height: 1.5rem; }

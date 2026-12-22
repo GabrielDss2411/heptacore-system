@@ -1,0 +1,135 @@
+/*
+ * Tokens do design system · HeptaCore
+ *
+ * Preenchido no fim da etapa 3, com a skills/design-system.md. Troque cada [DECIDIR] pelo
+ * valor do cliente. A estrutura e os valores de escala, grid e movimento são um
+ * ponto de partida testado: mude quando o inventário da referência ou a revisão do
+ * wireframe pedir.
+ */
+:root {
+  /* ---------------------------------------------------------------- cores */
+  /* A escala do azul da marca. Gerada em OKLCH a partir do #1E2AD6 (o 600, exato),
+     com o mesmo matiz em todos os tons. Os escuros perdem croma para continuar azuis
+     e não puxarem para o roxo. */
+  --azul-50:  #F3F7FF;
+  --azul-100: #E8EEFF;
+  --azul-200: #D0DEFF;
+  --azul-300: #ABC3FF;
+  --azul-400: #789CFF;
+  --azul-500: #4971FE;
+  --azul-600: #1E2AD6;              /* a cor da marca */
+  --azul-700: #182C9F;
+  --azul-800: #122378;
+  --azul-900: #0C1954;
+  --azul-950: #060F34;
+
+  /* Os neutros. Cinzas frios, com um toque do matiz da marca, do branco da marca
+     (#F7FBFF, o 0) ao quase preto azulado. */
+  --neutro-0:   #F7FBFF;            /* o branco da marca */
+  --neutro-50:  #EEF0F6;
+  --neutro-100: #E3E6ED;
+  --neutro-200: #D1D4DC;
+  --neutro-300: #B3B7C2;
+  --neutro-400: #8D929F;
+  --neutro-500: #6B7180;
+  --neutro-600: #515868;
+  --neutro-700: #393F50;
+  --neutro-800: #222839;
+  --neutro-900: #111828;
+  --neutro-950: #070C1C;
+
+  /* Os papéis. Os componentes e as seções usam estes nomes, e não a escala direto. */
+  --cor-destaque: var(--azul-600);          /* botão principal, links, formas da marca */
+  --cor-destaque-hover: var(--azul-700);    /* o hover do botão principal */
+  --cor-destaque-claro: var(--azul-400);    /* o destaque sobre fundo escuro (7,42:1 no neutro-950) */
+  --cor-destaque-suave: var(--azul-100);    /* fundos de card, selos e estados de interface */
+  --cor-destaque-fundo: var(--azul-50);     /* o fundo de seção levemente azul */
+  --cor-texto-sobre-destaque: var(--neutro-0);  /* texto no fundo azul da marca (8,57:1) */
+  --cor-texto-2-sobre-destaque: var(--azul-200); /* texto secundário no fundo azul da marca (6,61:1) */
+  --cor-branco: var(--neutro-0);
+  --cor-superficie: #FFFFFF;                /* a superfície dos cards, das pílulas e dos campos, sobre o fundo #F7FBFF */
+  --cor-claro-0: var(--neutro-0);           /* o fundo predominante */
+  --cor-claro-1: var(--neutro-50);
+  --cor-claro-2: var(--neutro-100);
+  --cor-claro-3: var(--neutro-200);         /* bordas e divisores no fundo claro */
+  --cor-escuro-0: var(--neutro-950);        /* o texto dos títulos e o fundo escuro */
+  --cor-escuro-1: var(--neutro-900);
+  --cor-escuro-2: var(--neutro-800);
+  --cor-escuro-3: var(--neutro-700);        /* bordas e divisores no fundo escuro */
+  --cor-texto-paragrafo: var(--neutro-600); /* passa no AA em todos os fundos claros: 5,71:1 no pior caso (neutro-100) */
+  --cor-texto-2-escuro: var(--neutro-400);  /* texto secundário no fundo escuro: 5,26:1 no pior caso (azul-900) */
+
+  /* ----------------------------------------------------------- tipografia */
+  --fonte-titulo: 'Space Grotesk', system-ui, sans-serif;   /* a fonte da marca */
+  --fonte: 'Space Grotesk', system-ui, sans-serif;          /* a mesma família nos textos, decidido no design system */
+  --fonte-mono: 'Space Mono', ui-monospace, monospace;    /* os rótulos em caixa alta, a numeração das seções e os dados */
+  --peso-regular: 400;
+  --peso-medio: 600;
+  --peso-titulo: 600;               /* os títulos e os botões em 600; os textos em 400 */
+  --entrelinha-titulo: 1.1;
+  --entrelinha-texto: 1.6;
+  --tracking-titulo: -0.03em;       /* medido na referência: títulos fechados */
+  --tracking-texto: -0.01em;          /* textos de 20px para cima: a Space Grotesk é larga e fecha um pouco */
+  --tracking-texto-pequeno: 0;        /* textos de 16 a 19px */
+  --tracking-caixa-alta: 0.08em;      /* rótulos em Space Mono caixa alta: a mono já é espaçada */
+
+  /* ------------------------------------------- escala por papel (desktop) */
+  --t-h1: 4rem;
+  --t-h2: 3rem;                     /* 48px, pedido pelo usuário */
+  --t-h3-grande: 2rem;              /* 32px: os nomes das entregas e das etapas */
+  --t-h3: 1.25rem;                  /* 20px: itens e títulos de card */
+  --t-item: 1.125rem;
+  --t-sub: 1.25rem;
+  --t-corpo: 1rem;
+  --t-nota: 0.875rem;
+  --t-etq: 0.8125rem;               /* 13px: rótulos mono */
+
+  /* ------------------------------------------------------- grid e espaço */
+  --w-container: 100rem;           /* largura total até 1600px, com o respiro incluído; acima disso, o conteúdo fica centralizado */
+  --w-planta: 80rem;                /* 1280px: a planta com as linhas laterais (88rem a partir de 1600px de tela); o usuário pediu a página mais larga em 01/12/2026 */
+  --linha: 1px solid var(--neutro-200);          /* as linhas da planta */
+  --linha-tracejada: 1px dashed var(--neutro-200); /* as divisões internas */
+  --no: 0.5rem;                     /* o nó quadrado de 8px nos cantos dos blocos */
+  --cor-no: var(--neutro-300);      /* o nó é um quadrado cheio, cinza, sem borda (decisão do usuário, 02/12/2026) */
+  --cor-no-sobre-destaque: var(--azul-300); /* o nó dentro dos painéis azuis */
+  --w-calha: 1.25rem;
+  --w-respiro: 4rem;                /* o respiro dos lados: 4rem no desktop, 3rem no laptop, 2rem no tablet e 1.25rem no celular */
+  --w-secao: 7.5rem;
+  --e-1: 0.5rem; --e-2: 1rem; --e-3: 1.5rem; --e-4: 2rem; --e-5: 3rem; --e-6: 4rem; --e-7: 6rem; --e-8: 8rem;
+
+  /* ------------------------------------------------------------- formas */
+  --raio: 4px;                      /* cantos quase retos, como as peças do H do logo */
+  --raio-botao: 4px;                /* o mesmo raio dos cards */
+  --sombra-flutua: 0 1px 2px rgb(12 25 84 / 0.06), 0 4px 8px rgb(12 25 84 / 0.06), 0 12px 24px rgb(12 25 84 / 0.08), 0 32px 56px rgb(12 25 84 / 0.1); /* tingida do azul-900 */
+
+  /* ------------------------------------------------ véu da foto de fundo */
+  --veu-cor: 7 12 28;               /* o neutro-950, em R G B, sem vírgulas */
+  --veu-forte: 0.85;                /* do lado do texto */
+  --veu-leve: 0.2;                  /* do lado da pessoa */
+
+  /* ----------------------------------------------------------- movimento */
+  --ease-entrada: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-movimento: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-saida: cubic-bezier(0.4, 0, 1, 1);
+  --duracao-toque: 160ms;
+  --duracao-interface: 240ms;
+  --duracao-aviso: 400ms;
+  --duracao-cena: 900ms;
+}
+
+/* Laptop */
+@media (max-width: 1366px) {
+  :root { --t-h1: 3.5rem; --t-h2: 2.75rem; --w-respiro: 3rem; }
+}
+/* Tablet */
+@media (max-width: 1024px) {
+  :root { --t-h1: 3rem; --t-h2: 2.5rem; --t-h3-grande: 1.75rem; --t-h3: 1.125rem; --t-sub: 1.125rem; --w-secao: 5rem; --w-respiro: 2rem; }
+}
+/* Celular */
+@media (max-width: 767px) {
+  :root { --t-h1: 2.25rem; --t-h2: 2rem; --t-h3-grande: 1.5rem; --t-h3: 1.125rem; --t-item: 1rem; --t-etq: 0.75rem; --w-secao: 4rem; --w-respiro: 1.25rem; }
+}
+/* Telas largas */
+@media (min-width: 1600px) {
+  :root { --w-planta: 88rem; }
+}

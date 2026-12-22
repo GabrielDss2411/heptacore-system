@@ -1,0 +1,12 @@
+/* Selo · migrado do sistema.css (componente selo), com o visual igual.
+   A etapa ou o estado, em texto com o marcador quadrado da planta na cor da etapa. */
+.selo { display: inline-flex; align-items: center; gap: 0.5rem; height: 1.75rem; padding: 0 0.5rem; border: 1px solid var(--cor-borda); border-radius: var(--raio); background: var(--cor-superficie); font-size: 0.8125rem; color: var(--cor-escuro-0); white-space: nowrap; }
+.selo::before { content: ''; flex: none; width: 0.375rem; height: 0.375rem; background: var(--neutro-400); }
+.inicio::before { background: var(--azul-300); }
+.meio::before { background: var(--azul-500); }
+.fim::before { background: var(--azul-800); }
+.ganho { border-color: var(--cor-destaque); background: var(--cor-destaque-fundo); }
+.ganho::before { background: var(--cor-destaque); }
+.alerta { border-color: var(--cor-erro); color: var(--cor-erro); }
+.alerta::before { background: var(--cor-erro); }
+.atencao::before { background: var(--cor-erro); }

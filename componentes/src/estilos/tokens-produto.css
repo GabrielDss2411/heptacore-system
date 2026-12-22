@@ -1,0 +1,10 @@
+/* Os tokens do produto que o design system da marca ainda não tem (os mesmos do sistema.css e do app.css).
+   Quando um deles entrar no marca/design-system/tokens.css, apague a linha daqui (FT-003 do app). */
+:root {
+  --cor-card: var(--neutro-50);
+  --cor-borda: var(--cor-claro-3);
+  --cor-foco: var(--cor-escuro-0);
+  --cor-erro: #C62828;          /* só para erro: texto, ícone e borda do campo (5,62:1 no branco). A confirmar no design system */
+  --raio-p: var(--raio);
+  --raio-casca: 8px;            /* o painel da página nas telas de dentro (o dobro do --raio). A confirmar no design system */
+}

@@ -1,0 +1,24 @@
+/* Botao · migrado do sistema.css (componentes botao, botao carregando e botao-p), com o visual igual. */
+.botao { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; height: 3rem; padding: 0 1.25rem; border: 1px solid transparent; border-radius: var(--raio-botao); font: var(--peso-titulo) 1rem/1.1 var(--fonte); letter-spacing: -0.005em; color: var(--cor-escuro-0); text-decoration: none; cursor: pointer; transition: background-color var(--duracao-interface) var(--ease-entrada), border-color var(--duracao-interface) var(--ease-entrada), color var(--duracao-interface) var(--ease-entrada), transform var(--duracao-toque) var(--ease-entrada); }
+.botao:active { transform: scale(0.98); }
+.botao:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 3px; }
+.botao svg { flex: none; width: 1.25rem; height: 1.25rem; }
+
+.principal { background: var(--cor-destaque); color: var(--cor-texto-sobre-destaque); }
+.principal:hover { background: var(--cor-destaque-hover); }
+.principal:disabled { background: var(--neutro-100); color: var(--neutro-500); cursor: not-allowed; transform: none; }
+
+.contorno { background: transparent; border-color: var(--neutro-200); }
+.contorno:hover { background: var(--cor-card); border-color: var(--neutro-400); }
+.contorno:disabled { color: var(--neutro-500); cursor: not-allowed; transform: none; background: transparent; border-color: var(--neutro-200); }
+
+/* o tamanho p: 40px, na largura do texto, para a barra de uma página, a gaveta e o rodapé de uma janela */
+.p { width: auto; height: 2.5rem; padding: 0 1rem; font-size: var(--t-nota); }
+
+/* carregando: o texto do que está acontecendo, o ícone girando e o botão travado, sem perder a cor */
+.botao[aria-busy='true'] { cursor: progress; }
+.principal[aria-busy='true']:disabled { background: var(--cor-destaque); color: var(--cor-texto-sobre-destaque); cursor: progress; }
+.contorno[aria-busy='true']:disabled { color: var(--cor-escuro-0); cursor: progress; }
+.girando { width: 1.125rem; height: 1.125rem; animation: girar 0.9s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .girando { animation-duration: 2.4s; } }

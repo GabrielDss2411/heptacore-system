@@ -1,0 +1,13 @@
+/* A base de todo componente: as fontes, os tokens da marca e os tokens do produto.
+   Os tokens vêm da cópia da marca (marca/design-system/tokens.css): mudou na marca, muda aqui. Não copie valores. */
+@import '../../../marca/design-system/tokens.css';
+@import './tokens-produto.css';
+
+@font-face { font-family: 'Space Grotesk'; src: url('../../../marca/fontes/space-grotesk-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url('../../../marca/fontes/space-grotesk-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Space Mono'; src: url('../../../marca/fontes/space-mono-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; }
+body { margin: 0; background: var(--cor-claro-0); font-family: var(--fonte); color: var(--cor-escuro-0); -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }

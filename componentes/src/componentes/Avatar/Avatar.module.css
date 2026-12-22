@@ -1,0 +1,4 @@
+/* Avatar · migrado do sistema.css (componente avatar), com o visual igual.
+   As iniciais da pessoa num quadrado de cantos quase retos (a marca não usa o círculo). */
+.avatar { display: inline-grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: var(--raio); background: var(--cor-destaque-suave); font: var(--peso-medio) 0.75rem/1 var(--fonte); color: var(--azul-700); }
+.p { width: 1.5rem; height: 1.5rem; font-size: 0.6875rem; }

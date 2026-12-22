@@ -1,0 +1,40 @@
+/* GraficoBarras · novo, do fluxo 11 (o financeiro). As barras de duas ou mais séries lado a lado, um grupo por período.
+   Só as cores da marca: o azul para a série em destaque e o neutro-400 para a comparação (3,2:1 no branco, o mínimo
+   de um gráfico). As linhas do eixo são tracejadas, como os divisores da planta. */
+.grafico { display: flex; flex-direction: column; gap: 1rem; min-width: 0; margin: 0; }
+
+.legenda { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none; font-size: var(--t-nota); color: var(--cor-texto-paragrafo); }
+.legenda li { display: inline-flex; align-items: center; gap: 0.5rem; }
+.marca { flex: none; display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 1px; }
+.marca.destaque { background: var(--cor-destaque); }
+.marca.neutro { background: var(--neutro-400); }
+
+.area { position: relative; height: calc(var(--altura) + 2rem); padding-left: 4.5rem; }
+.eixo { position: absolute; inset: 0 0 2rem 0; pointer-events: none; }
+.linha { position: absolute; left: 4.5rem; right: 0; border-top: 1px dashed var(--cor-borda); }
+.linha > span { position: absolute; right: calc(100% + 0.75rem); top: -0.5rem; font: 400 0.75rem/1 var(--fonte-mono); color: var(--neutro-500); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.grupos { position: relative; display: flex; height: 100%; margin: 0; padding: 0; list-style: none; }
+.item { position: relative; flex: 1; min-width: 0; }
+.grupo { all: unset; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; cursor: default; border-radius: var(--raio); }
+button.grupo { cursor: pointer; }
+.grupo:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 2px; }
+.barras { display: flex; align-items: flex-end; justify-content: center; gap: 0.25rem; width: 100%; height: var(--altura); padding: 0 0.5rem; border-radius: var(--raio) var(--raio) 0 0; transition: background-color 0.15s; }
+.ativo .barras, .escolhido .barras { background: var(--cor-destaque-fundo); }
+.barra { flex: 0 1 1.5rem; min-height: 2px; border-radius: 2px 2px 0 0; transition: height 0.3s ease; }
+.barra.destaque { background: var(--cor-destaque); }
+.barra.neutro { background: var(--neutro-400); }
+.rotulo { display: flex; align-items: center; justify-content: center; height: 2rem; font-size: var(--t-nota); color: var(--cor-texto-paragrafo); }
+.escolhido .rotulo { font-weight: var(--peso-medio); color: var(--cor-escuro-0); }
+
+.resumo { position: absolute; z-index: 2; top: 0.5rem; left: 60%; display: flex; flex-direction: column; gap: 0.375rem; min-width: 13rem; padding: 0.75rem; border: 1px solid var(--cor-borda); border-radius: var(--raio); background: var(--cor-superficie); box-shadow: 0 8px 24px rgb(7 12 28 / 0.08); font-size: var(--t-nota); color: var(--cor-texto-paragrafo); pointer-events: none; }
+.resumoEsquerda { left: auto; right: 60%; }
+.resumo strong { color: var(--cor-escuro-0); font-weight: var(--peso-medio); }
+.resumoLinha { display: flex; justify-content: space-between; gap: 1rem; font-variant-numeric: tabular-nums; }
+.resumoLinha > span:first-child { display: inline-flex; align-items: center; gap: 0.5rem; }
+.resumoLinha > span:last-child { color: var(--cor-escuro-0); }
+.resumoExtra { padding-top: 0.375rem; border-top: 1px dashed var(--cor-borda); font-weight: var(--peso-medio); }
+.resumoExtra.alerta > span:last-child { color: var(--cor-erro); }
+
+@media (prefers-reduced-motion: reduce) { .barra, .barras { transition: none; } }
+@media (max-width: 640px) { .area { padding-left: 3.5rem; } .linha { left: 3.5rem; } .barras { padding: 0 0.25rem; gap: 2px; } }

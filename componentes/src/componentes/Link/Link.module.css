@@ -1,0 +1,5 @@
+/* Link · migrado do sistema.css (componente link), com o visual igual. */
+.link { color: var(--cor-escuro-0); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--neutro-400); cursor: pointer; transition: text-decoration-color var(--duracao-interface) var(--ease-entrada); }
+.link:hover { text-decoration-color: var(--cor-escuro-0); }
+.link:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 2px; border-radius: var(--raio-p); }
+.nota { font-size: var(--t-nota); }

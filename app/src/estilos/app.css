@@ -1,0 +1,143 @@
+/* O visual do sistema. A base da biblioteca traz os tokens da marca, as fontes e o reset; o sistema.css do protótipo traz,
+   por enquanto, o visual das telas e dos componentes que ainda não foram para a biblioteca. Assim o app fica igual ao
+   protótipo desde o primeiro dia. Cada componente que vai para a biblioteca (kit/skills/componentes.md) sai do sistema.css,
+   e quando ele ficar vazio esta linha sai. */
+@import '../../../componentes/src/estilos/base.css';
+@import '../../../4-prototipo/sistema/estilos/sistema.css';
+
+/* O aviso do formulário inteiro (o login): o mesmo espaço do protótipo até o primeiro campo. A biblioteca deixa o espaço para quem usa. */
+.tela__aviso { margin-bottom: 1.5rem; }
+
+/* As classes do protótipo que mudam um componente da biblioteca (a cor, o tamanho) perdem no empate para o CSS Module,
+   que carrega depois. Aqui elas ganham um nível a mais, até o componente ter a variação própria na biblioteca. */
+.gaveta__acoes .gaveta__perder { min-height: 2.5rem; font-size: var(--t-nota); color: var(--cor-erro); }
+.agenda__situacao .agenda__faltou { min-height: 2.5rem; font-size: var(--t-nota); color: var(--cor-erro); }
+/* O selo da saúde no cabeçalho do cliente: o mesmo espaço do protótipo (.registro__cabecalho .selo), que não alcança o Selo da biblioteca. */
+.registro__selo { margin-bottom: 0.75rem; }
+.parcelas__estado .parcelas__pagar { min-height: 2.5rem; margin-right: -0.5rem; color: var(--cor-destaque); font-size: var(--t-nota); }
+
+/* Fluxo 10 · Novo lead: a gaveta do cadastro, com o formulário rolando no meio e os botões presos embaixo. Os campos e as
+   opções são os da biblioteca e do protótipo; aqui ficam só o arranjo da gaveta e o destaque do lead que acabou de entrar. */
+.gaveta__form { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.gaveta__titulo--sem-selo { margin-top: 0; }
+.gaveta__rodape { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.75rem; padding: 1rem 1.5rem; border-top: 1px solid var(--cor-borda); background: var(--cor-claro-0); }
+.gaveta__rodape .gaveta__descartar { margin-right: auto; min-height: 2.5rem; font-size: var(--t-nota); color: var(--cor-erro); }
+.novo-lead__campos { display: grid; gap: 1.25rem; }
+.novo-lead__aviso { margin-top: 1.5rem; }
+/* o lead que acabou de entrar fica marcado na lista, como o card no funil (.kanban__cartao--novo) */
+.tabela tr.linha--nova td { background: var(--cor-destaque-fundo); }
+@media (max-width: 767px) { .gaveta__rodape { padding: 1rem 1.25rem; } .gaveta__rodape > button:not(.gaveta__descartar) { flex: 1 1 auto; } }
+/* "Abrir o lead" no aviso do lead repetido e "Usar ..." na sugestão do e-mail: o botão de texto como um link da linha */
+.novo-lead__aviso .novo-lead__abrir, .novo-lead__campos .novo-lead__usar { display: inline; min-height: 0; padding: 0; font-size: inherit; font-weight: var(--peso-medio); color: var(--cor-destaque); text-decoration: underline; text-underline-offset: 3px; }
+.novo-lead__aviso .novo-lead__abrir { display: block; width: fit-content; margin: 0.5rem 0 0; text-align: left; }
+/* A triagem no cadastro e na gaveta do lead: a explicação do bloco, a classificação do quiz e as palavras do lead */
+.novo-lead__explica { margin: -0.5rem 0 1rem; font-size: var(--t-nota); line-height: 1.5; color: var(--cor-texto-paragrafo); }
+.novo-lead__resultado { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; padding: 0.75rem 1rem; border: 1px solid var(--cor-borda); border-radius: var(--raio); background: var(--cor-superficie); font-size: var(--t-nota); line-height: 1.5; color: var(--cor-texto-paragrafo); }
+.gaveta__triagem { display: grid; gap: 1rem; }
+.gaveta__triagem blockquote { margin: 0; padding-left: 0.75rem; border-left: 2px solid var(--azul-200); font-size: var(--t-nota); line-height: 1.6; color: var(--cor-escuro-0); }
+.gaveta__triagem h4 { margin: 0 0 0.375rem; font-size: var(--t-nota); font-weight: var(--peso-regular); color: var(--cor-texto-paragrafo); }
+.novo-lead__campos .opcao > span:not(.opcao__detalhe) { white-space: nowrap; }
+
+/* ---------- Fluxos 12 a 15 (desde 17/12/2026): Operações, a página do projeto, o portal do cliente e o suporte ---------- */
+/* o número de tickets abertos ao lado de Suporte, no menu */
+.menu-lateral__quantidade { margin-left: auto; min-width: 1.25rem; padding: 0.125rem 0.375rem; border-radius: 999px; background: var(--cor-destaque-fundo); font-size: 0.75rem; font-weight: var(--peso-medio); line-height: 1.2; text-align: center; color: var(--cor-destaque); }
+.recolhida .menu-lateral__quantidade { position: absolute; top: 0.125rem; right: 0.125rem; min-width: 0; padding: 0 0.25rem; }
+.menu-lateral__item { position: relative; }
+/* a lista dos projetos dentro da aba do cliente, sem a moldura do painel */
+.lista-de-projetos__topo { padding: 0 1.5rem; border-bottom: 1px solid var(--cor-borda); }
+.lista-de-projetos__topo:empty { display: none; }
+/* as seis etapas do Método Hepta na página do projeto */
+.jornada--seis { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.jornada__etapa--feita .jornada__quando { color: var(--cor-texto-paragrafo); }
+@media (max-width: 1024px) { .jornada--seis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .jornada--seis .jornada__etapa:last-child { grid-column: auto; } }
+@media (max-width: 767px) { .jornada--seis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.projeto__dica { margin-top: 1rem; }
+/* os materiais de treinamento (13.4 e 14.3) */
+.materiais { margin: 0; padding: 0; list-style: none; }
+.materiais__item { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.5rem; }
+.materiais__item + .materiais__item { border-top: 1px solid var(--cor-borda); }
+.materiais__icone { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: var(--raio); background: var(--cor-destaque-fundo); color: var(--cor-destaque); }
+.materiais__icone svg { width: 1.25rem; height: 1.25rem; }
+.materiais__texto { display: grid; gap: 0.25rem; flex: 1; min-width: 0; font-size: var(--t-nota); line-height: 1.4; color: var(--cor-texto-paragrafo); }
+.materiais__texto strong { font-weight: var(--peso-medio); color: var(--cor-escuro-0); }
+.materiais__item .tabela__link { display: inline-flex; align-items: center; gap: 0.375rem; flex: none; }
+.materiais__item .tabela__link svg { width: 1rem; height: 1rem; }
+.registro__aba .materiais__item { padding-left: 0; padding-right: 0; }
+/* o ticket: as seleções do topo, as fotos e a marca da área nova */
+.ticket__acoes { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
+.ticket__fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.ticket__fotos li { display: grid; gap: 0.5rem; font-size: var(--t-nota); line-height: 1.4; color: var(--cor-escuro-0); overflow-wrap: anywhere; }
+.ticket__fotos small { display: block; color: var(--neutro-500); font-size: 0.75rem; }
+.ticket__fotos img, .ticket__sem-foto { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--cor-borda); border-radius: var(--raio); background: var(--cor-claro-1); color: var(--neutro-400); }
+.ticket__fotos a { display: block; border-radius: var(--raio); }
+.ticket__fotos a:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 2px; }
+.ticket__sem-foto svg { width: 1.5rem; height: 1.5rem; }
+.ticket__nova { color: var(--neutro-500); }
+/* o portal do cliente: a faixa de quem está vendo como o cliente, os blocos dos projetos e o resumo ao lado */
+.portal__faixa { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 1.5rem 2rem 0; padding: 0.75rem 1rem; border: 1px solid var(--cor-borda); border-radius: var(--raio); background: var(--cor-destaque-fundo); font-size: var(--t-nota); line-height: 1.5; color: var(--cor-escuro-0); }
+.portal__faixa svg { flex: none; width: 1.125rem; height: 1.125rem; color: var(--cor-destaque); }
+.portal__faixa .tabela__link { margin-left: auto; }
+@media (max-width: 767px) { .portal__faixa { margin: 1rem 1rem 0; } }
+.portal__projetos { display: grid; gap: 1.5rem; align-content: start; background: none; border: 0; }
+.portal__projeto { display: grid; gap: 1.5rem; }
+.portal__etapa { display: grid; gap: 0.75rem; }
+.portal__etapa p { margin: 0; font-size: var(--t-nota); line-height: 1.6; color: var(--cor-texto-paragrafo); }
+.portal__resumo { display: grid; justify-items: start; gap: 0.5rem; font-size: var(--t-nota); line-height: 1.4; color: var(--cor-texto-paragrafo); }
+.portal__resumo strong { font-size: 1.5rem; font-weight: var(--peso-medio); line-height: 1.2; color: var(--cor-escuro-0); }
+.portal__acoes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
+.portal__nota { font-size: var(--t-nota); color: var(--neutro-500); }
+.portal__grupo + .portal__grupo { margin-top: 1.5rem; }
+.tabela__vazio > svg { width: 1.5rem; height: 1.5rem; color: var(--neutro-400); }
+/* O aviso flutuante com uma ação ("Desfazer", "Ver novembro"): o botão aceita o clique enquanto o aviso aparece. */
+.aviso-flutuante.visivel { pointer-events: auto; }
+.aviso-flutuante__acao { margin-left: 0.5rem; padding: 0.25rem 0.5rem; border: 0; border-radius: var(--raio); background: none; font: inherit; font-weight: var(--peso-medio); color: var(--azul-300); cursor: pointer; }
+.aviso-flutuante__acao:hover { color: var(--cor-branco); }
+.aviso-flutuante__acao:focus-visible { outline: 2px solid var(--azul-300); outline-offset: 2px; }
+
+/* Fluxo 11 · Financeiro: a página, com os três números, os dois gráficos, os próximos 30 dias e a lista. */
+.financeiro { display: flex; flex-direction: column; gap: 1.5rem; }
+.financeiro__acoes { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.financeiro__mes { display: flex; align-items: center; gap: 0.25rem; }
+.financeiro__mes-nome { min-width: 10.5rem; text-align: center; font-weight: var(--peso-medio); color: var(--cor-escuro-0); }
+.financeiro__numeros { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.financeiro__negativo { color: var(--cor-erro); }
+.financeiro__graficos { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.financeiro__categorias { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.financeiro__sem { margin: 0; font-size: var(--t-nota); color: var(--cor-texto-paragrafo); }
+.financeiro__sem--painel { padding: 1.5rem; }
+.financeiro__proximos { margin: 0; padding: 0 1.5rem; list-style: none; }
+.financeiro__proximo { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto 8.5rem; align-items: center; gap: 1rem; min-height: 3.5rem; padding: 0.5rem 0; border-bottom: 1px dashed var(--cor-borda); }
+.financeiro__proximo:last-child { border-bottom: 0; }
+.financeiro__dia { font: 400 0.8125rem/1 var(--fonte-mono); color: var(--neutro-500); font-variant-numeric: tabular-nums; }
+.financeiro__descricao { display: flex; flex-direction: column; gap: 0.125rem; min-width: 0; }
+.financeiro__descricao strong { font-weight: var(--peso-medio); color: var(--cor-escuro-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.financeiro__descricao span { font-size: var(--t-nota); color: var(--cor-texto-paragrafo); }
+.financeiro__valor { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--cor-escuro-0); }
+.financeiro__valor--entrada { color: var(--cor-destaque); font-weight: var(--peso-medio); }
+.financeiro__mais { padding: 0.75rem 0 1rem; font-size: var(--t-nota); color: var(--cor-texto-paragrafo); }
+.financeiro__data { font-family: var(--fonte-mono); font-size: 0.8125rem; color: var(--neutro-500); white-space: nowrap; }
+.financeiro__menu { width: 3rem; text-align: right; }
+.lancamento__campos { display: grid; gap: 1.25rem; }
+.lancamento__tipo { grid-template-columns: 1fr 1fr; }
+.lancamento__tipo legend { grid-column: 1 / -1; }
+.lancamento__marcas { display: grid; gap: 0.5rem; }
+@media (max-width: 1024px) {
+  .financeiro__graficos { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .financeiro__numeros { grid-template-columns: minmax(0, 1fr); }
+  .financeiro__numeros .numeros__item + .numeros__item { border-left: 0; border-top: var(--linha-tracejada); }
+  .financeiro__proximo { grid-template-columns: 3rem minmax(0, 1fr) auto; row-gap: 0.25rem; }
+  .financeiro__proximo .financeiro__situacao { grid-row: 2; grid-column: 2; }
+  .financeiro__proximo .financeiro__situacao:empty { display: none; }
+  .financeiro__proximo .financeiro__valor { grid-row: 1; grid-column: 3; }
+  /* no celular, a lista fica com a data, a descrição e o valor; a categoria e a situação estão na gaveta */
+  .financeiro__tabela th:nth-child(3), .financeiro__tabela td:nth-child(3), .financeiro__tabela th:nth-child(4), .financeiro__tabela td:nth-child(4) { display: none; }
+  .financeiro__tabela table { min-width: 0; }
+  .financeiro__tabela th, .financeiro__tabela td { padding-left: 0.5rem; padding-right: 0.5rem; white-space: normal; }
+  .financeiro__tabela th:first-child, .financeiro__tabela td:first-child { padding-left: 0.75rem; padding-right: 0.25rem; }
+  .financeiro__tabela .financeiro__valor { white-space: nowrap; }
+  .financeiro__tabela .financeiro__menu { width: 2.5rem; padding-left: 0; padding-right: 0.25rem; }
+  .financeiro__tabela .tabela__principal a { white-space: normal; }
+  .lancamento__tipo { grid-template-columns: 1fr; }
+}
